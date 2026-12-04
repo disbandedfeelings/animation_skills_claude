@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Rendered media (kept local, too large for git)
+*.mp4
+*.wav
+*.ogg
+*.jpg
+*.jpeg
+*.mov
+*.blend1
+
+# Blender render frame sequences
+nocodehack-engine/stories/*/scenes/*/out/

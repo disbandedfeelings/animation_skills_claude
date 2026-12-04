@@ -1,21 +1,46 @@
 # animation_skills_claude
 
-A collection of **agent skills** for Claude-compatible coding agents — packaged workflows that turn a one-line request into a finished 3D asset, Roblox game system, or animated short-form video. Each skill is a folder containing a `SKILL.md` playbook plus scripts, references, and assets the agent uses to do real work instead of guessing.
+**57 Claude Code skills for animated shorts, Blender and Roblox, curated, upgraded and extended by [disbandedfeelings](https://github.com/disbandedfeelings).**
 
-Everything here was built and battle-tested on a Windows machine driving Blender 5.3, Roblox Studio, and a Remotion/Blender rendering pipeline.
+Each skill is a folder that Claude Code loads when your request matches it. Inside is a playbook plus the scripts, templates and assets it needs to do real work: write a script, fact-check it, voice it, build the scenes in code, time every caption, synthesize the sound and render the MP4.
+
+![stick-figure: six reels from a Filipino mythology series](docs/stick-figure-series.jpg)
+
+⭐ **Star the repo** if it helps you. More skills are on the way.
 
 ---
 
-## What's inside
+## What's new here (by disbandedfeelings)
 
-```
-skills/
-├── blender-*/          27 Blender skills (see below)
-├── roblox-*/           14 Roblox game-dev skills
-├── <reel skills>/      14 motion-graphics skills for animated shorts
-├── browser-automation, game-development, skill-creator
-└── synced/             synced plugin skills (docx, xlsx, pdf, browser tools)
-```
+| | |
+|---|---|
+| `reel-series` **(new)** | Make a themed batch of stick-figure reels in one go: a shared shot header, a sound splicer, contact sheets, a Windows-safe parallel build and a complete example reel. Proven on a 6-reel Filipino mythology series. |
+| `skill-promo` **(new)** | A 45-60 s promo for a repo or skill pack in the inked 3D cartoon style, ending on the repo link with Star / Follow / Subscribe that light up on cue. |
+| `skill-creator` **(rewritten)** | Turn a workflow into a skill: capture, lay out, write, prove, ship. |
+| `cartoon-3d-short` **(upgraded)** | Captions and labels, storm and space lighting, new hats, a reusable character core, a fix for black frames in Remotion, the exact 2K scale, and **two complete rendered starter templates** (`pinatubo`, `promo`). |
+| `stick-figure` **(upgraded)** | A bigger rig (horse heads, long legs, split bodies, beards, veils, hats), two new prop libraries, a Windows-safe build, and pronunciation and caption fixes. |
+
+## The reel skills
+
+Every one makes a complete vertical (9:16) short: story, scenes in code (three.js / Remotion / Blender), captions, sound and the final MP4.
+
+**`stick-figure` + `reel-series`**: cartoon "what if" explainers, shown above as a series.
+
+**`cartoon-3d-short`**: flat cartoon characters in an inked 3D world. *The Volcano That Cooled the World*, about Mount Pinatubo in 1991:
+
+![cartoon-3d-short: frames from the Mount Pinatubo short](docs/cartoon-3d-short-pinatubo.jpg)
+
+**`zach-d-films`, `stick-figure`, `minimalistic-graphics`, `map-route`, `breakdown`, `graph`**
+
+![one frame from each of six reel skills](docs/reel-skills.jpg)
+
+**`low-poly`, `minecraft`, `zach-3d-films`, `kurzgesagt`, `dan-koe`**
+
+![one frame from each of five reel styles](docs/reel-styles.jpg)
+
+<sub>The last two images are sample renders from the original claude-animation-skills project (MIT).</sub>
+
+Also: `lowpoly-lyric-video` (blocky low-poly lyric and story videos with karaoke captions) and `skill-promo`.
 
 ## The Blender suite (`blender-*`)
 
@@ -52,7 +77,7 @@ End-to-end 3D asset production for game engines. `blender-core` is the foundatio
 
 ## The Roblox suite (`roblox-*`)
 
-Game creation for Roblox, from code to published assets:
+Game creation for Roblox, from code to published assets. Most of these come from **SyphoDev Roblox Skills** ([SyphoDev on YouTube](https://www.youtube.com/results?search_query=SyphoDev), [source](https://github.com/SyphoDev-yt/roblox-ai-skills)): free to share with that credit, **not for sale**. `roblox-engine` is by [NoCodeHack](https://www.youtube.com/@nocodehack) (Apache 2.0).
 
 | Skill | What it does |
 |---|---|
@@ -64,44 +89,13 @@ Game creation for Roblox, from code to published assets:
 | `roblox-texture-gen` | AI textures/skins for game assets via the Roblox Studio MCP |
 | `roblox-engine` | The "nocodehack" engine — animated Roblox-style YouTube Shorts from one line |
 | `roblox-build-orchestrator` | Timed, logged multi-agent build pipeline with stall/debt gates |
-| `roblox-short-ideas` | 10-beat story generator for ~60s Roblox-style animated Shorts |
+| `roblox-short-ideas` | 10-beat story generator for ~60s Roblox-style animated Shorts (original) |
 | `roblox-skills-setup` | One-time setup: checks tools, writes each skill's `LOCAL.md` config |
 | `roblox-3d-model`, `roblox-map`, `create-roblox-game` | Modeling, maps, and full game scaffolding helpers |
 
-## The reel skills
-
-Each one produces a complete vertical (9:16) animated short in a distinct style — the agent writes the story, builds the scenes in code (three.js / Blender / Remotion), and renders the MP4:
-
-`kurzgesagt` · `minecraft` · `zach-d-films` / `zach-3d-films` · `dan-koe` · `minimalistic-graphics` · `stick-figure` · `graph` · `map-route` · `breakdown` · `cartoon-3d-short` · `lowpoly-lyric-video` · `low-poly`
-
-### What the renders look like
-
-Every image below is a real frame from a video the skill rendered: one frame per video, captions included.
-
-**`stick-figure`**: cartoon "what if" explainers. A six-part Filipino mythology series: the White Lady of Balete Drive, the aswang the CIA used, the tikbalang's wedding, the Bakunawa and the seven moons, the manananggal's weakness, and the nuno sa punso.
-
-![stick-figure: six reels from a Filipino mythology series](docs/stick-figure-series.jpg)
-
-**`cartoon-3d-short`**: flat cartoon characters in an inked 3D world (three.js + Remotion). *The Volcano That Cooled the World*, a 67 s short about Mount Pinatubo in 1991: the eruption, the typhoon, the collapsed summit, the sulfur haze that cooled the planet, and today's crater lake.
-
-![cartoon-3d-short: frames from the Mount Pinatubo short](docs/cartoon-3d-short-pinatubo.jpg)
-
-**`zach-d-films`, `stick-figure`, `minimalistic-graphics`, `map-route`, `breakdown`, `graph`**
-
-![one frame from each of six reel skills](docs/reel-skills.jpg)
-
-**`low-poly`, `minecraft`, `zach-3d-films`, `kurzgesagt`, `dan-koe`**
-
-![one frame from each of five reel styles](docs/reel-styles.jpg)
-
-<sub>The last two images come from the original [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) project by Artem Novitckii (MIT).</sub>
-
 ## Utility skills
 
-- `browser-automation` — headless browser checks: console errors, failed requests, screenshots
-- `game-development` — run a game, read its logs, look at actual frames instead of guessing
-- `skill-creator` — create and improve skills
-- `synced/` — plugin-synced skills (docx, xlsx, pdf, chrome browser, computer use, etc.)
+- `skill-creator`: create and improve skills.
 
 ---
 
@@ -134,6 +128,19 @@ cp -r skills/* .claude/skills/
 
 Then just ask naturally — e.g. *"make a Roblox punch animation"* or *"build a low-poly cottage scene"* — and the matching skill activates.
 
+## Using these skills
+
+Skills are plain folders, with no build step.
+
+```bash
+# User-level (every project)
+cp -r skills/* ~/.claude/skills/
+# Project-level
+cp -r skills/* .claude/skills/
+```
+
+Then just ask, for example *"make 5 stick-figure reels about Filipino mythology"*, *"make a 3D cartoon short about Mount Pinatubo"* or *"make a promo for my repo"*.
+
 ## Requirements
 
 Requirements are per-skill (each `SKILL.md` declares `compatibility`), but broadly:
@@ -143,10 +150,14 @@ Requirements are per-skill (each `SKILL.md` declares `compatibility`), but broad
 - **Reel skills**: Node.js, Remotion or three.js toolchains, ffmpeg. Some need a TTS voice (Kokoro) — see each skill's docs.
 - Run `roblox-skills-setup` first on a new machine — it detects what's installed and writes each skill's `LOCAL.md`.
 
-## License
+## License and credits
 
-MIT — see individual `SKILL.md` files for per-skill license metadata. Bundled third-party assets keep their own licenses (e.g. `NOTICE` files, `OFL-*.txt` font licenses inside skill folders).
+- My work in this repository (the new skills, upgrades and templates) is MIT licensed, © 2026 disbandedfeelings. See [`LICENSE`](LICENSE).
+- Several skills started from other open projects. Their authors keep the copyright on their originals, and their licenses travel with them. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES):
+  - EL4CTEO (Blender, MIT)
+  - Artem Novitckii (reel skills, MIT)
+  - Mr omi (cartoon-3d-short base, MIT)
+  - NoCodeHack (roblox-engine, Apache 2.0)
+  - SyphoDev (Roblox skills, free licence with credit, not for sale)
 
----
-
-*Built with Devin.*
+If this collection helps you, **star it, follow, and subscribe** so I keep releasing more skills.

@@ -17,3 +17,11 @@ node_modules/
 
 # Blender render frame sequences
 nocodehack-engine/stories/*/scenes/*/out/
+
+# Skills ship their own small media assets - keep them
+!skills/**/*.mp4
+!skills/**/*.wav
+!skills/**/*.ogg
+!skills/**/*.jpg
+!skills/**/*.jpeg
+!skills/**/*.mov

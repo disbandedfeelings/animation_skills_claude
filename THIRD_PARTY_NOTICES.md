@@ -30,3 +30,6 @@ Fonts keep their own licenses (`OFL-*.txt` files next to them).
 
 ## Original skills by disbandedfeelings
 `reel-series`, `skill-promo`, `skill-creator`, `roblox-short-ideas`.
+
+## Origin not recorded
+`lowpoly-lyric-video` was a local addition with no source on record. Confirm where it came from before relicensing it.

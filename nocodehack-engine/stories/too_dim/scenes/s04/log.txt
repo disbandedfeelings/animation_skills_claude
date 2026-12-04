@@ -1,0 +1,710 @@
+10:50:58 | INFO: Data are loaded, start creating Blender stuff
+10:50:58 | INFO: Blender create Mesh node Mesh tree_blocks
+10:50:58 | INFO: glTF import finished in 0.01s
+10:50:58 | INFO: Data are loaded, start creating Blender stuff
+10:50:58 | INFO: Blender create Mesh node Mesh tree_default
+10:50:58 | INFO: glTF import finished in 0.01s
+10:50:58 | INFO: Data are loaded, start creating Blender stuff
+10:50:58 | INFO: Blender create Mesh node Mesh lampSquareCeiling
+10:50:58 | INFO: glTF import finished in 0.01s
+10:50:58 | INFO: Data are loaded, start creating Blender stuff
+10:50:58 | INFO: Blender create Mesh node Mesh desk
+10:50:58 | INFO: Blender create Mesh node Mesh drawer
+10:50:58 | INFO: glTF import finished in 0.01s
+10:50:59 | INFO: Data are loaded, start creating Blender stuff
+10:50:59 | INFO: Blender create Mesh node Mesh chairDesk
+10:50:59 | INFO: Blender create Mesh node Mesh chair
+10:50:59 | INFO: glTF import finished in 0.01s
+10:50:59 | INFO: Data are loaded, start creating Blender stuff
+10:50:59 | INFO: Blender create Mesh node Mesh bookcaseOpenLow
+10:50:59 | INFO: glTF import finished in 0.01s
+10:50:59 | INFO: Data are loaded, start creating Blender stuff
+10:50:59 | INFO: Blender create Mesh node Mesh bookcaseClosed
+10:50:59 | INFO: glTF import finished in 0.01s
+10:50:59 | INFO: Data are loaded, start creating Blender stuff
+10:50:59 | INFO: Blender create Mesh node Mesh pottedPlant
+10:50:59 | INFO: Blender create Mesh node Mesh plant
+10:50:59 | INFO: glTF import finished in 0.01s
+10:50:59 | INFO: Data are loaded, start creating Blender stuff
+10:50:59 | INFO: Blender create Mesh node Mesh trashcan
+10:50:59 | INFO: glTF import finished in 0.01s
+02:11.656  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+WALK FALLBACK Pip hip turn too sharp for continuous walk path [(1.312, -2.608), (1.812, -2.608), (1.812, -0.108), (1.6, 0.337)] corner_r 0.222
+DEPEN Pip R pass fixed 5
+DEPEN Pip R pass fixed 0
+DEPEN Pip L pass fixed 14
+DEPEN Pip L pass fixed 0
+DEPEN Blaze R pass fixed 0
+DEPEN Blaze L pass fixed 0
+DEPEN Pip R pass fixed 0
+DEPEN Pip L pass fixed 0
+DEPEN Blaze R pass fixed 0
+DEPEN Blaze L pass fixed 0
+PENETRATION 0 frame-hits; worst: [] | contacts 0 broken 0
+PENETRATION 0 frame-hits; worst: [] | contacts 0 broken 0
+CAMERA frame set to 9:16 for the measures (was landscape/default)
+LEAD S01 medium can_lead False moving False track False kind medium motion None
+MOVE S01 medium arc
+MOVE S01 medium arc
+MOVE S01 medium arc
+MOVE S01 medium arc
+MOVE S01 medium arc
+MOVE S01 medium arc
+MOVE S01 medium arc
+SHOT VALIDATE S01 medium candidate 7 passes (rank 1 failed: [] )
+SHOT S01 medium score 4.28 lens 40 el 32 pos studs [7.3, -8.9, 7.4] vis {'Pip head mesh': 0.93, 'Pip framed~': 1.0, 'Pip safe~': 1.0, 'Pip eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.38, 'other~': 0.0, 'limbs~': 0.25, 'Pip front~': 0.74} occ>10% {'Pip arm': 0.12, 'Pip arm.001': 0.13}
+FACES S01 medium {'Pip face': 1.0}
+READ S01 medium ok
+SHOT TIME S01 medium 10.1 s 30 frames
+LEAD S02 insert can_lead False moving False track False kind insert motion None
+MOVE S02 insert push
+MOVE S02 insert push
+MOVE S02 insert push
+MOVE S02 insert still
+SHOT VALIDATE S02 insert candidate 3 passes (rank 1 failed: [] )
+CUT S02 insert new subject angle 86 size x 1.19 unread []
+SHOT S02 insert score 0.93 lens 62 el 14 pos studs [-7.7, -3.4, 6.0] vis {'screen body': 1.0, 'screen neck': 1.0, 'fg~': 0.0, 'fgb~': 0.12, 'body~': 0.0} occ>10% {}
+FACES S02 insert {}
+READ S02 insert ok
+SHOT TIME S02 insert 3.1 s 30 frames
+LEAD S03 medium can_lead False moving False track False kind medium motion None
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+MOVE S03 medium arc
+SHOT VALIDATE S03 medium candidate 16 passes (rank 1 failed: [] )
+CUT S03 medium new subject angle 127 size x 1.1 unread ['head cropped']
+SHOT S03 medium score 4.34 lens 50 el 6 pos studs [4.4, 7.7, 4.5] vis {'Blaze head mesh': 1.0, 'Blaze framed~': 0.0, 'Blaze safe~': 1.0, 'Blaze eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.03, 'body~': 0.43, 'other~': 0.0, 'limbs~': 0.3, 'Blaze front~': 0.89} occ>10% {'Blaze arm': 0.11, 'Blaze arm.001': 0.1}
+FACES S03 medium {'Blaze face': 1.0}
+READ S03 medium ['head cropped']
+SHOT TIME S03 medium 13.7 s 33 frames
+LEAD S04 full can_lead False moving False track True kind full motion None
+MOVE S04 full track
+CUT S04 full new subject angle 122 size x 1.16 unread []
+SHOT S04 full score 3.3 lens 51 el 14 pos studs [14.5, -5.4, 5.8] vis {'Pip head mesh': 0.96, 'fg~': 0.0, 'fgb~': 0.02, 'other~': 0.0, 'Pip front~': 0.63} occ>10% {'Pip arm': 0.14, 'Pip arm.001': 0.1}
+FACES S04 full {'Pip face': 1.0}
+READ S04 full ok
+SHOT TIME S04 full 1.9 s 30 frames
+LEAD S05 medium can_lead True moving True track False kind medium motion None
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+MOVE S05 medium arc
+SHOT VALIDATE S05 medium candidate 13 passes (rank 1 failed: [] )
+CUT S05 medium same subject angle 84 size x 1.19 unread []
+SHOT S05 medium score 4.16 lens 50 el 6 pos studs [4.6, 6.6, 4.7] vis {'Pip head mesh': 1.0, 'Pip framed~': 1.0, 'Pip safe~': 1.0, 'Pip eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.48, 'other~': 0.07, 'limbs~': 0.28, 'Pip front~': 0.99} occ>10% {'Pip arm': 0.17}
+FACES S05 medium {'Pip face': 1.0}
+READ S05 medium ok
+SHOT TIME S05 medium 14.7 s 30 frames
+LEAD S06 full can_lead False moving False track True kind full motion None
+MOVE S06 full track
+CUT S06 full same subject angle 48 size x 1.77 unread []
+SHOT S06 full score 0.8 lens 62 el 14 pos studs [13.4, 11.1, 6.5] vis {'Pip head mesh': 1.0, 'fg~': 0.0, 'fgb~': 0.02, 'other~': 0.15, 'Pip front~': 0.56} occ>10% {'hair lib.001': 0.14}
+FACES S06 full {'Pip face': 1.0}
+READ S06 full ok
+SHOT TIME S06 full 3.8 s 29 frames
+LEAD S07 full can_lead False moving False track False kind full motion None
+MOVE S07 full push
+MOVE S07 full pull
+MOVE S07 full push
+MOVE S07 full push
+MOVE S07 full pull
+SHOT VALIDATE S07 full candidate 5 passes (rank 1 failed: [] )
+CUT S07 full new subject angle 102 size x 1.46 unread ['back of a head']
+SHOT S07 full score -5.29 lens 40 el 6 pos studs [11.4, -9.3, 3.9] vis {'Pip head mesh': 0.78, 'Blaze head mesh~': 0.89, 'fg~': 0.0, 'fgb~': 0.22, 'Pip front~': 0.92} occ>10% {}
+FACES S07 full {'Pip face': 1.0, 'Blaze face~': 0.0}
+READ S07 full ['back of a head']
+SHOT TIME S07 full 5.9 s 34 frames
+SHOT 3/4 S08 close face sideways to the audience -> side 50.0
+LEAD S08 close can_lead False moving False track False kind close motion None
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+MOVE S08 close push
+SHOT VALIDATE S08 close candidate 10 passes (rank 1 failed: [] )
+CUT S08 close new subject angle 72 size x 2.18 unread ['head cropped']
+SHOT S08 close score -0.11 lens 50 el 6 pos studs [1.9, -4.4, 5.5] vis {'Blaze head mesh': 0.89, 'Blaze framed~': 0.0, 'Blaze safe~': 1.0, 'Blaze eyes~': 0.5, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.32, 'other~': 0.0, 'limbs~': 0.18, 'Blaze front~': 0.5} occ>10% {'Pip arm': 0.1, 'Blaze arm.001': 0.17}
+FACES S08 close {'Blaze face': 1.0}
+READ S08 close ['head cropped']
+SHOT TIME S08 close 12.7 s 41 frames
+TIMING {'beats': 21.0, 'cleanup': 17.0, 'shots': 66.1, 'gates_vfx': 10.0}
+CUTS [(43, 85.7, 2.42, 'ok'), (73, 126.7, 4.36, 'ok'), (106, 122.1, 1.16, 'ok'), (136, 84.5, 1.19, 'ok'), (166, 47.6, 1.77, 'ok'), (195, 101.8, 1.46, 'ok'), (229, 72.0, 3.54, 'ok')]
+L1CAM {'faces': (False, ['S03 medium f73-105 Blaze: head cropped', 'S08 close f229-269 Blaze: head cropped']), 'geometry': (True, 0), 'empty_frames': (True, 0), 'tilt': (True, [0.0, 0.0, 32.2]), 'jump_cuts': (True, 0), 'mode': (True, 'no camera mode set (default grammar)')}
+Info: Saved as "scene.blend"
+RENDER DEVICE OPTIX | NVIDIA GeForce GTX 1060 6GB
+SHAFTS hidden in 11 shot(s) (camera inside or looking through)
+RENDER preview: 0 of 270 frames already on disk
+02:30.359  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0000.png'
+PREVIEW frame 0 done 17s
+02:40.203  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0001.png'
+PREVIEW frame 1 done 26s
+02:57.078  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0002.png'
+PREVIEW frame 2 done 43s
+03:07.890  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0003.png'
+PREVIEW frame 3 done 54s
+03:19.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0004.png'
+PREVIEW frame 4 done 65s
+03:36.484  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0005.png'
+PREVIEW frame 5 done 83s
+03:57.468  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0006.png'
+PREVIEW frame 6 done 104s
+04:18.093  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0007.png'
+PREVIEW frame 7 done 124s
+04:34.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0008.png'
+PREVIEW frame 8 done 141s
+04:42.078  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0009.png'
+PREVIEW frame 9 done 148s
+04:56.203  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0010.png'
+PREVIEW frame 10 done 162s
+05:15.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0011.png'
+PREVIEW frame 11 done 182s
+05:28.906  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0012.png'
+PREVIEW frame 12 done 195s
+05:37.937  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0013.png'
+PREVIEW frame 13 done 204s
+05:55.203  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0014.png'
+PREVIEW frame 14 done 221s
+06:11.718  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0015.png'
+PREVIEW frame 15 done 238s
+06:25.109  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0016.png'
+PREVIEW frame 16 done 251s
+06:35.140  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0017.png'
+PREVIEW frame 17 done 261s
+06:48.640  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0018.png'
+PREVIEW frame 18 done 275s
+07:06.046  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0019.png'
+PREVIEW frame 19 done 292s
+07:24.859  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0020.png'
+PREVIEW frame 20 done 311s
+07:44.093  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0021.png'
+PREVIEW frame 21 done 330s
+07:54.359  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0022.png'
+PREVIEW frame 22 done 341s
+08:06.390  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0023.png'
+PREVIEW frame 23 done 353s
+08:22.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0024.png'
+PREVIEW frame 24 done 368s
+08:30.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0025.png'
+PREVIEW frame 25 done 377s
+08:48.718  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0026.png'
+PREVIEW frame 26 done 395s
+09:08.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0027.png'
+PREVIEW frame 27 done 415s
+09:24.859  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0028.png'
+PREVIEW frame 28 done 431s
+09:32.703  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0029.png'
+PREVIEW frame 29 done 439s
+09:50.437  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0030.png'
+PREVIEW frame 30 done 457s
+10:08.343  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0031.png'
+PREVIEW frame 31 done 475s
+10:19.437  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0032.png'
+PREVIEW frame 32 done 486s
+10:29.359  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0033.png'
+PREVIEW frame 33 done 496s
+10:45.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0034.png'
+PREVIEW frame 34 done 512s
+10:54.109  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0035.png'
+PREVIEW frame 35 done 520s
+11:07.296  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0036.png'
+PREVIEW frame 36 done 534s
+11:23.562  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0037.png'
+PREVIEW frame 37 done 550s
+11:35.453  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0038.png'
+PREVIEW frame 38 done 562s
+11:44.859  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0039.png'
+PREVIEW frame 39 done 571s
+11:58.843  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0040.png'
+PREVIEW frame 40 done 585s
+12:10.078  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0041.png'
+PREVIEW frame 41 done 596s
+12:21.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0042.png'
+PREVIEW frame 42 done 608s
+12:40.312  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0043.png'
+PREVIEW frame 43 done 627s
+12:58.609  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0044.png'
+PREVIEW frame 44 done 645s
+13:10.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0045.png'
+PREVIEW frame 45 done 656s
+13:20.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0046.png'
+PREVIEW frame 46 done 667s
+13:38.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0047.png'
+PREVIEW frame 47 done 685s
+13:46.734  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0048.png'
+PREVIEW frame 48 done 693s
+14:01.734  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0049.png'
+PREVIEW frame 49 done 708s
+14:14.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0050.png'
+PREVIEW frame 50 done 721s
+14:24.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0051.png'
+PREVIEW frame 51 done 731s
+14:43.234  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0052.png'
+PREVIEW frame 52 done 749s
+14:56.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0053.png'
+PREVIEW frame 53 done 763s
+15:06.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0054.png'
+PREVIEW frame 54 done 773s
+15:24.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0055.png'
+PREVIEW frame 55 done 791s
+15:34.640  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0056.png'
+PREVIEW frame 56 done 801s
+15:48.359  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0057.png'
+PREVIEW frame 57 done 815s
+16:05.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0058.png'
+PREVIEW frame 58 done 831s
+16:22.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0059.png'
+PREVIEW frame 59 done 849s
+16:30.140  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0060.png'
+PREVIEW frame 60 done 856s
+16:44.312  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0061.png'
+PREVIEW frame 61 done 871s
+17:01.296  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0062.png'
+PREVIEW frame 62 done 888s
+17:11.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0063.png'
+PREVIEW frame 63 done 898s
+17:22.734  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0064.png'
+PREVIEW frame 64 done 909s
+17:39.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0065.png'
+PREVIEW frame 65 done 926s
+17:58.406  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0066.png'
+PREVIEW frame 66 done 945s
+18:08.000  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0067.png'
+PREVIEW frame 67 done 954s
+18:20.375  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0068.png'
+PREVIEW frame 68 done 967s
+18:35.703  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0069.png'
+PREVIEW frame 69 done 982s
+18:43.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0070.png'
+PREVIEW frame 70 done 990s
+19:01.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0071.png'
+PREVIEW frame 71 done 1008s
+19:16.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0072.png'
+PREVIEW frame 72 done 1023s
+19:24.625  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0073.png'
+PREVIEW frame 73 done 1031s
+19:39.562  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0074.png'
+PREVIEW frame 74 done 1046s
+19:57.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0075.png'
+PREVIEW frame 75 done 1064s
+20:14.187  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0076.png'
+PREVIEW frame 76 done 1080s
+20:23.562  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0077.png'
+PREVIEW frame 77 done 1090s
+20:38.500  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0078.png'
+PREVIEW frame 78 done 1105s
+20:51.828  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0079.png'
+PREVIEW frame 79 done 1118s
+21:03.156  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0080.png'
+PREVIEW frame 80 done 1129s
+21:21.281  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0081.png'
+PREVIEW frame 81 done 1148s
+21:42.500  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0082.png'
+PREVIEW frame 82 done 1169s
+21:59.406  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0083.png'
+PREVIEW frame 83 done 1186s
+22:08.046  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0084.png'
+PREVIEW frame 84 done 1194s
+22:24.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0085.png'
+PREVIEW frame 85 done 1211s
+22:45.156  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0086.png'
+PREVIEW frame 86 done 1231s
+23:05.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0087.png'
+PREVIEW frame 87 done 1252s
+23:18.578  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0088.png'
+PREVIEW frame 88 done 1265s
+23:28.515  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0089.png'
+PREVIEW frame 89 done 1275s
+23:48.500  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0090.png'
+PREVIEW frame 90 done 1295s
+24:08.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0091.png'
+PREVIEW frame 91 done 1315s
+24:17.890  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0092.png'
+PREVIEW frame 92 done 1324s
+24:34.703  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0093.png'
+PREVIEW frame 93 done 1341s
+24:54.375  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0094.png'
+PREVIEW frame 94 done 1361s
+25:15.218  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0095.png'
+PREVIEW frame 95 done 1381s
+25:26.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0096.png'
+PREVIEW frame 96 done 1393s
+25:39.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0097.png'
+PREVIEW frame 97 done 1406s
+26:00.875  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0098.png'
+PREVIEW frame 98 done 1427s
+26:18.437  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0099.png'
+PREVIEW frame 99 done 1445s
+26:26.703  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0100.png'
+PREVIEW frame 100 done 1453s
+26:43.046  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0101.png'
+PREVIEW frame 101 done 1469s
+27:01.078  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0102.png'
+PREVIEW frame 102 done 1487s
+27:12.671  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0103.png'
+PREVIEW frame 103 done 1499s
+27:22.109  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0104.png'
+PREVIEW frame 104 done 1508s
+27:39.109  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0105.png'
+PREVIEW frame 105 done 1525s
+27:51.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0106.png'
+PREVIEW frame 106 done 1538s
+28:02.843  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0107.png'
+PREVIEW frame 107 done 1549s
+28:14.234  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0108.png'
+PREVIEW frame 108 done 1560s
+28:25.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0109.png'
+PREVIEW frame 109 done 1572s
+28:40.250  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0110.png'
+PREVIEW frame 110 done 1586s
+28:51.734  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0111.png'
+PREVIEW frame 111 done 1598s
+29:02.953  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0112.png'
+PREVIEW frame 112 done 1609s
+29:15.468  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0113.png'
+PREVIEW frame 113 done 1622s
+29:31.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0114.png'
+PREVIEW frame 114 done 1638s
+29:49.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0115.png'
+PREVIEW frame 115 done 1656s
+30:00.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0116.png'
+PREVIEW frame 116 done 1667s
+30:10.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0117.png'
+PREVIEW frame 117 done 1677s
+30:26.500  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0118.png'
+PREVIEW frame 118 done 1693s
+30:46.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0119.png'
+PREVIEW frame 119 done 1712s
+31:06.218  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0120.png'
+PREVIEW frame 120 done 1732s
+31:25.859  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0121.png'
+PREVIEW frame 121 done 1752s
+31:38.906  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0122.png'
+PREVIEW frame 122 done 1765s
+31:48.234  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0123.png'
+PREVIEW frame 123 done 1774s
+32:04.593  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0124.png'
+PREVIEW frame 124 done 1791s
+32:22.531  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0125.png'
+PREVIEW frame 125 done 1809s
+32:40.078  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0126.png'
+PREVIEW frame 126 done 1826s
+32:50.828  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0127.png'
+PREVIEW frame 127 done 1837s
+33:00.578  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0128.png'
+PREVIEW frame 128 done 1847s
+33:15.875  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0129.png'
+PREVIEW frame 129 done 1862s
+33:31.390  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0130.png'
+PREVIEW frame 130 done 1878s
+33:38.875  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0131.png'
+PREVIEW frame 131 done 1885s
+33:54.046  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0132.png'
+PREVIEW frame 132 done 1900s
+34:11.000  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0133.png'
+PREVIEW frame 133 done 1917s
+34:22.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0134.png'
+PREVIEW frame 134 done 1929s
+34:31.937  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0135.png'
+PREVIEW frame 135 done 1938s
+34:47.062  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0136.png'
+PREVIEW frame 136 done 1953s
+35:02.109  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0137.png'
+PREVIEW frame 137 done 1968s
+35:10.703  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0138.png'
+PREVIEW frame 138 done 1977s
+35:26.296  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0139.png'
+PREVIEW frame 139 done 1993s
+35:44.375  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0140.png'
+PREVIEW frame 140 done 2011s
+35:59.109  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0141.png'
+PREVIEW frame 141 done 2025s
+36:08.218  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0142.png'
+PREVIEW frame 142 done 2034s
+36:25.671  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0143.png'
+PREVIEW frame 143 done 2052s
+36:44.312  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0144.png'
+PREVIEW frame 144 done 2071s
+36:58.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0145.png'
+PREVIEW frame 145 done 2085s
+37:08.531  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0146.png'
+PREVIEW frame 146 done 2095s
+37:22.171  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0147.png'
+PREVIEW frame 147 done 2108s
+37:40.265  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0148.png'
+PREVIEW frame 148 done 2126s
+38:00.953  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0149.png'
+PREVIEW frame 149 done 2147s
+38:10.968  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0150.png'
+PREVIEW frame 150 done 2157s
+38:23.296  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0151.png'
+PREVIEW frame 151 done 2170s
+38:42.906  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0152.png'
+PREVIEW frame 152 done 2189s
+39:00.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0153.png'
+PREVIEW frame 153 done 2207s
+39:09.250  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0154.png'
+PREVIEW frame 154 done 2215s
+39:22.453  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0155.png'
+PREVIEW frame 155 done 2229s
+39:40.593  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0156.png'
+PREVIEW frame 156 done 2247s
+39:59.281  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0157.png'
+PREVIEW frame 157 done 2266s
+40:16.593  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0158.png'
+PREVIEW frame 158 done 2283s
+40:24.375  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0159.png'
+PREVIEW frame 159 done 2291s
+40:39.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0160.png'
+PREVIEW frame 160 done 2306s
+40:58.875  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0161.png'
+PREVIEW frame 161 done 2325s
+41:19.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0162.png'
+PREVIEW frame 162 done 2346s
+41:39.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0163.png'
+PREVIEW frame 163 done 2366s
+41:58.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0164.png'
+PREVIEW frame 164 done 2385s
+42:16.203  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0165.png'
+PREVIEW frame 165 done 2402s
+42:32.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0166.png'
+PREVIEW frame 166 done 2419s
+42:40.390  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0167.png'
+PREVIEW frame 167 done 2427s
+42:55.000  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0168.png'
+PREVIEW frame 168 done 2441s
+43:14.359  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0169.png'
+PREVIEW frame 169 done 2461s
+43:29.281  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0170.png'
+PREVIEW frame 170 done 2476s
+43:37.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0171.png'
+PREVIEW frame 171 done 2484s
+43:52.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0172.png'
+PREVIEW frame 172 done 2499s
+44:11.156  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0173.png'
+PREVIEW frame 173 done 2517s
+44:28.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0174.png'
+PREVIEW frame 174 done 2535s
+44:42.187  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0175.png'
+PREVIEW frame 175 done 2548s
+44:51.734  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0176.png'
+PREVIEW frame 176 done 2558s
+45:08.859  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0177.png'
+PREVIEW frame 177 done 2575s
+45:26.000  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0178.png'
+PREVIEW frame 178 done 2592s
+45:34.218  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0179.png'
+PREVIEW frame 179 done 2600s
+45:45.515  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0180.png'
+PREVIEW frame 180 done 2612s
+46:02.500  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0181.png'
+PREVIEW frame 181 done 2629s
+46:18.328  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0182.png'
+PREVIEW frame 182 done 2645s
+46:35.531  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0183.png'
+PREVIEW frame 183 done 2662s
+46:43.578  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0184.png'
+PREVIEW frame 184 done 2670s
+46:55.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0185.png'
+PREVIEW frame 185 done 2682s
+47:14.296  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0186.png'
+PREVIEW frame 186 done 2701s
+47:33.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0187.png'
+PREVIEW frame 187 done 2720s
+47:45.390  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0188.png'
+PREVIEW frame 188 done 2732s
+47:55.359  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0189.png'
+PREVIEW frame 189 done 2742s
+48:10.890  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0190.png'
+PREVIEW frame 190 done 2757s
+48:25.531  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0191.png'
+PREVIEW frame 191 done 2772s
+48:38.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0192.png'
+PREVIEW frame 192 done 2784s
+48:48.656  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0193.png'
+PREVIEW frame 193 done 2795s
+48:58.000  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0194.png'
+PREVIEW frame 194 done 2804s
+49:06.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0195.png'
+PREVIEW frame 195 done 2813s
+49:16.234  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0196.png'
+PREVIEW frame 196 done 2822s
+49:28.062  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0197.png'
+PREVIEW frame 197 done 2834s
+49:41.796  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0198.png'
+PREVIEW frame 198 done 2848s
+49:54.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0199.png'
+PREVIEW frame 199 done 2861s
+50:06.078  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0200.png'
+PREVIEW frame 200 done 2872s
+50:15.890  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0201.png'
+PREVIEW frame 201 done 2882s
+50:24.734  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0202.png'
+PREVIEW frame 202 done 2891s
+50:33.843  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0203.png'
+PREVIEW frame 203 done 2900s
+50:45.593  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0204.png'
+PREVIEW frame 204 done 2912s
+50:59.031  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0205.png'
+PREVIEW frame 205 done 2925s
+51:10.843  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0206.png'
+PREVIEW frame 206 done 2937s
+51:20.500  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0207.png'
+PREVIEW frame 207 done 2947s
+51:29.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0208.png'
+PREVIEW frame 208 done 2956s
+51:38.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0209.png'
+PREVIEW frame 209 done 2965s
+51:49.421  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0210.png'
+PREVIEW frame 210 done 2976s
+52:02.968  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0211.png'
+PREVIEW frame 211 done 2989s
+52:16.031  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0212.png'
+PREVIEW frame 212 done 3002s
+52:29.015  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0213.png'
+PREVIEW frame 213 done 3015s
+52:42.609  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0214.png'
+PREVIEW frame 214 done 3029s
+52:57.203  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0215.png'
+PREVIEW frame 215 done 3043s
+53:12.453  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0216.png'
+PREVIEW frame 216 done 3059s
+53:27.640  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0217.png'
+PREVIEW frame 217 done 3074s
+53:41.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0218.png'
+PREVIEW frame 218 done 3088s
+53:56.937  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0219.png'
+PREVIEW frame 219 done 3103s
+54:11.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0220.png'
+PREVIEW frame 220 done 3118s
+54:26.796  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0221.png'
+PREVIEW frame 221 done 3133s
+54:41.859  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0222.png'
+PREVIEW frame 222 done 3148s
+54:56.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0223.png'
+PREVIEW frame 223 done 3163s
+55:11.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0224.png'
+PREVIEW frame 224 done 3178s
+55:26.578  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0225.png'
+PREVIEW frame 225 done 3193s
+55:41.750  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0226.png'
+PREVIEW frame 226 done 3208s
+55:56.187  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0227.png'
+PREVIEW frame 227 done 3222s
+56:10.765  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0228.png'
+PREVIEW frame 228 done 3237s
+56:25.828  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0229.png'
+PREVIEW frame 229 done 3252s
+56:40.171  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0230.png'
+PREVIEW frame 230 done 3266s
+56:53.625  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0231.png'
+PREVIEW frame 231 done 3280s
+57:06.250  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0232.png'
+PREVIEW frame 232 done 3292s
+57:18.062  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0233.png'
+PREVIEW frame 233 done 3304s
+57:29.609  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0234.png'
+PREVIEW frame 234 done 3316s
+57:40.156  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0235.png'
+PREVIEW frame 235 done 3326s
+57:49.828  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0236.png'
+PREVIEW frame 236 done 3336s
+57:58.546  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0237.png'
+PREVIEW frame 237 done 3345s
+58:07.515  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0238.png'
+PREVIEW frame 238 done 3354s
+58:18.062  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0239.png'
+PREVIEW frame 239 done 3364s
+58:30.375  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0240.png'
+PREVIEW frame 240 done 3377s
+58:44.343  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0241.png'
+PREVIEW frame 241 done 3391s
+58:59.812  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0242.png'
+PREVIEW frame 242 done 3406s
+59:15.828  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0243.png'
+PREVIEW frame 243 done 3422s
+59:31.390  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0244.png'
+PREVIEW frame 244 done 3438s
+59:46.531  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0245.png'
+PREVIEW frame 245 done 3453s
+59:59.968  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0246.png'
+PREVIEW frame 246 done 3466s
+01:00:11.593  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0247.png'
+PREVIEW frame 247 done 3478s
+01:00:23.156  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0248.png'
+PREVIEW frame 248 done 3489s
+01:00:34.921  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0249.png'
+PREVIEW frame 249 done 3501s
+01:00:48.703  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0250.png'
+PREVIEW frame 250 done 3515s
+01:00:57.281  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0251.png'
+PREVIEW frame 251 done 3524s
+01:01:05.125  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0252.png'
+PREVIEW frame 252 done 3531s
+01:01:12.718  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0253.png'
+PREVIEW frame 253 done 3539s
+01:01:20.484  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0254.png'
+PREVIEW frame 254 done 3547s
+01:01:28.140  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0255.png'
+PREVIEW frame 255 done 3554s
+01:01:35.843  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0256.png'
+PREVIEW frame 256 done 3562s
+01:01:43.640  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0257.png'
+PREVIEW frame 257 done 3570s
+01:01:51.531  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0258.png'
+PREVIEW frame 258 done 3578s
+01:01:59.281  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0259.png'
+PREVIEW frame 259 done 3586s
+01:02:07.015  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0260.png'
+PREVIEW frame 260 done 3593s
+01:02:14.828  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0261.png'
+PREVIEW frame 261 done 3601s
+01:02:22.671  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0262.png'
+PREVIEW frame 262 done 3609s
+01:02:30.343  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0263.png'
+PREVIEW frame 263 done 3617s
+01:02:38.093  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0264.png'
+PREVIEW frame 264 done 3624s
+01:02:45.718  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0265.png'
+PREVIEW frame 265 done 3632s
+01:02:53.312  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0266.png'
+PREVIEW frame 266 done 3640s
+01:03:00.937  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0267.png'
+PREVIEW frame 267 done 3647s
+01:03:08.593  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0268.png'
+PREVIEW frame 268 done 3655s
+01:03:16.203  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\out\preview\0269.png'
+PREVIEW frame 269 done 3662s
+REPORT PASS | hits 0 worst 0.0cm | slide 0.9cm | cuts OK | build 114.3s | render 3662.4s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s04\preview.mp4
+LOOK S03 head cropped; S07 back of a head; S08 head cropped
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

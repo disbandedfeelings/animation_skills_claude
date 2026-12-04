@@ -74,6 +74,28 @@ Each one produces a complete vertical (9:16) animated short in a distinct style 
 
 `kurzgesagt` · `minecraft` · `zach-d-films` / `zach-3d-films` · `dan-koe` · `minimalistic-graphics` · `stick-figure` · `graph` · `map-route` · `breakdown` · `cartoon-3d-short` · `lowpoly-lyric-video` · `low-poly`
 
+### What the renders look like
+
+Every image below is a real frame from a video the skill rendered: one frame per video, captions included.
+
+**`stick-figure`**: cartoon "what if" explainers. A six-part Filipino mythology series: the White Lady of Balete Drive, the aswang the CIA used, the tikbalang's wedding, the Bakunawa and the seven moons, the manananggal's weakness, and the nuno sa punso.
+
+![stick-figure: six reels from a Filipino mythology series](docs/stick-figure-series.jpg)
+
+**`cartoon-3d-short`**: flat cartoon characters in an inked 3D world (three.js + Remotion). *The Volcano That Cooled the World*, a 67 s short about Mount Pinatubo in 1991: the eruption, the typhoon, the collapsed summit, the sulfur haze that cooled the planet, and today's crater lake.
+
+![cartoon-3d-short: frames from the Mount Pinatubo short](docs/cartoon-3d-short-pinatubo.jpg)
+
+**`zach-d-films`, `stick-figure`, `minimalistic-graphics`, `map-route`, `breakdown`, `graph`**
+
+![one frame from each of six reel skills](docs/reel-skills.jpg)
+
+**`low-poly`, `minecraft`, `zach-3d-films`, `kurzgesagt`, `dan-koe`**
+
+![one frame from each of five reel styles](docs/reel-styles.jpg)
+
+<sub>The last two images come from the original [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) project by Artem Novitckii (MIT).</sub>
+
 ## Utility skills
 
 - `browser-automation` — headless browser checks: console errors, failed requests, screenshots

@@ -1,0 +1,193 @@
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh tree_blocks
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh tree_default
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh lampSquareCeiling
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh bedSingle
+22:23:40 | INFO: Blender create Mesh node Mesh cover
+22:23:40 | INFO: Blender create Mesh node Mesh pillowLeft
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh cabinetBedDrawerTable
+22:23:40 | INFO: Blender create Mesh node Mesh drawer
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh lampRoundTable
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh desk
+22:23:40 | INFO: Blender create Mesh node Mesh drawer
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh chairDesk
+22:23:40 | INFO: Blender create Mesh node Mesh chair
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh computerScreen
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh rugRound
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh bookcaseClosedWide
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh cardboardBoxClosed
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh bear
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:40 | INFO: Data are loaded, start creating Blender stuff
+22:23:40 | INFO: Blender create Mesh node Mesh coatRackStanding
+22:23:40 | INFO: glTF import finished in 0.01s
+22:23:41 | INFO: Data are loaded, start creating Blender stuff
+22:23:41 | INFO: Blender create Mesh node Mesh trashcan
+22:23:41 | INFO: glTF import finished in 0.01s
+22:23:45 | INFO: Data are loaded, start creating Blender stuff
+22:23:45 | INFO: Blender create Mesh node onion
+22:23:45 | INFO: glTF import finished in 0.03s
+01:18.969  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEPEN plan Rosa R pass fixed 0
+DEPEN plan Rosa L pass fixed 0
+PENETRATION 0 frame-hits; worst: [] | contacts 0 broken 0
+DEPEN plan Rosa R pass fixed 1
+DEPEN plan Rosa R pass fixed 0
+DEPEN plan Rosa L pass fixed 1
+DEPEN plan Rosa L pass fixed 0
+PENETRATION 4 frame-hits; worst: [(212, 'Rosa arm.001', 'hair lib.001', 0.093), (212, 'Rosa arm', 'hair lib.001', 0.093)] | contacts 0 broken 0
+DEPEN Lola R pass fixed 0
+DEPEN Lola L pass fixed 0
+DEPEN Lola R vs garlic pass fixed 0
+DEPEN Lola L vs garlic pass fixed 0
+DEPEN Migs R pass fixed 0
+DEPEN Migs L pass fixed 0
+DEPEN Rosa R pass fixed 6
+DEPEN Rosa R pass fixed 22
+DEPEN Rosa R pass fixed 0
+DEPEN Rosa L pass fixed 1
+DEPEN Rosa L pass fixed 0
+DEPEN Lola R pass fixed 0
+DEPEN Lola L pass fixed 0
+DEPEN Lola R vs garlic pass fixed 0
+DEPEN Lola L vs garlic pass fixed 0
+DEPEN Migs R pass fixed 0
+DEPEN Migs L pass fixed 0
+DEPEN Rosa R pass fixed 0
+DEPEN Rosa L pass fixed 0
+PENETRATION 0 frame-hits; worst: [] | contacts 198 broken 0
+PENETRATION 165 frame-hits; worst: [(127, 'Rosa arm', 'hair lib.001', 0.1), (56, 'Rosa arm.001', 'hair lib.001', 0.089), (208, 'Rosa arm', 'Rosa torso', 0.078)] | contacts 198 broken 0
+PENETRATION 0 frame-hits; worst: [] | contacts 198 broken 0
+PENETRATION 1 frame-hits; worst: [(198, 'Lola arm', 'onion.002', 0.055)] | contacts 198 broken 0
+CAMERA frame set to 9:16 for the measures (was landscape/default)
+SHOT 3/4 S01 medium face sideways to the audience -> side 50.0
+LEAD S01 medium can_lead False moving False track False kind medium motion None
+MOVE S01 medium arc
+MOVE S01 medium arc
+SHOT VALIDATE S01 medium candidate 2 passes (rank 1 failed: [] )
+SHOT S01 medium score 3.63 lens 62 el 14 pos studs [-2.6, -3.4, 6.0] vis {'Migs head mesh': 0.93, 'Migs framed~': 1.0, 'Migs safe~': 1.0, 'Migs eyes~': 0.88, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.5, 'other~': 0.0, 'limbs~': 0.32, 'Migs front~': 0.73} occ>10% {'Migs arm': 0.23, 'Migs arm.001': 0.14}
+FACES S01 medium {'Migs face': 1.0}
+READ S01 medium ok
+SHOT TIME S01 medium 1.5 s 22 frames
+LEAD S02 full can_lead False moving False track False kind full motion None
+MOVE S02 full push
+CUT S02 full new subject angle 63 size x 4.33 unread []
+SHOT S02 full score 2.04 lens 33 el 6 pos studs [0.1, -10.5, 4.1] vis {'Rosa head mesh': 0.81, 'Migs head mesh~': 0.56, 'fg~': 0.0, 'fgb~': 0.02, 'Rosa front~': 0.98} occ>10% {}
+FACES S02 full {'Rosa face': 1.0, 'Migs face~': 1.0}
+READ S02 full ok
+SHOT TIME S02 full 2.1 s 33 frames
+LEAD S03 medium can_lead False moving False track False kind medium motion None
+MOVE S03 medium arc
+MOVE S03 medium arc
+SHOT VALIDATE S03 medium candidate 2 passes (rank 1 failed: [] )
+CUT S03 medium new subject angle 33 size x 2.17 unread []
+SHOT S03 medium score 4.07 lens 62 el -11 pos studs [4.0, -7.3, 1.8] vis {'Rosa head mesh': 0.81, 'Rosa framed~': 1.0, 'Rosa safe~': 1.0, 'Rosa eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.48, 'other~': 0.0, 'limbs~': 0.27, 'Rosa front~': 0.89} occ>10% {}
+FACES S03 medium {'Rosa face': 1.0}
+READ S03 medium ok
+SHOT TIME S03 medium 1.7 s 19 frames
+SHOT 3/4 S04 close face sideways to the audience -> side 50.0
+LEAD S04 close can_lead False moving False track False kind close motion None
+MOVE S04 close push
+CUT S04 close new subject angle 90 size x 1.01 unread []
+SHOT S04 close score 4.05 lens 62 el -16 pos studs [1.9, -2.1, 3.3] vis {'Migs head mesh': 0.41, 'Migs framed~': 1.0, 'Migs safe~': 1.0, 'Migs eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.37, 'other~': 0.0, 'limbs~': 0.1, 'Migs front~': 0.7} occ>10% {'Migs arm': 0.19}
+FACES S04 close {'Migs face': 1.0}
+READ S04 close ok
+SHOT TIME S04 close 1.8 s 34 frames
+LEAD S05 medium can_lead False moving False track False kind medium motion None
+MOVE S05 medium arc
+CUT S05 medium new subject angle 74 size x 6.38 unread []
+SHOT S05 medium score 2.07 lens 62 el -11 pos studs [3.3, -7.4, 1.8] vis {'Rosa head mesh': 0.81, 'Rosa framed~': 1.0, 'Rosa safe~': 1.0, 'Rosa eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.47, 'other~': 0.02, 'limbs~': 0.27, 'Rosa front~': 0.88} occ>10% {}
+FACES S05 medium {'Rosa face': 1.0}
+READ S05 medium ok
+SHOT TIME S05 medium 1.4 s 17 frames
+LEAD S06 full can_lead True moving True track True kind full motion None
+MOVE S06 full track
+CUT S06 full new subject angle 117 size x 1.69 unread []
+SHOT S06 full score 3.54 lens 53 el 6 pos studs [4.1, 10.5, 4.1] vis {'Lola head mesh': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'other~': 0.0} occ>10% {}
+FACES S06 full {'Lola face~': 1.0}
+READ S06 full ok
+SHOT TIME S06 full 2.3 s 56 frames
+LEAD S07 wide can_lead False moving True track False kind wide motion None
+MOVE S07 wide pull
+MOVE S07 wide pull
+MOVE S07 wide pull
+MOVE S07 wide pull
+MOVE S07 wide pull
+MOVE S07 wide push
+MOVE S07 wide pull
+MOVE S07 wide pull
+MOVE S07 wide pull
+MOVE S07 wide push
+SHOT VALIDATE S07 wide candidate 10 passes (rank 1 failed: ['S07 wide:Lola head mesh'] )
+CUT S07 wide new subject angle 119 size x 2.12 unread []
+SHOT S07 wide score -0.26 lens 25 el 40 pos studs [2.1, -10.5, 10.2] vis {'Lola head mesh': 0.63, 'Rosa head mesh~': 0.52, 'fg~': 0.0, 'fgb~': 0.1} occ>10% {}
+FACES S07 wide {'Lola face~': 1.0, 'Rosa face~': 1.0}
+READ S07 wide ok
+SHOT TIME S07 wide 7.4 s 42 frames
+SHOT 3/4 S08 medium face sideways to the audience -> side 50.0
+LEAD S08 medium can_lead False moving False track False kind medium motion None
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+MOVE S08 medium arc
+SHOT VALIDATE S08 medium candidate 8 passes (rank 1 failed: [] )
+CUT S08 medium new subject angle 79 size x 1.03 unread []
+SHOT S08 medium score 3.41 lens 50 el 6 pos studs [-2.0, -4.9, 4.7] vis {'Migs head mesh': 0.74, 'Migs framed~': 1.0, 'Migs safe~': 1.0, 'Migs eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.47, 'other~': 0.0, 'limbs~': 0.35, 'Migs front~': 0.76} occ>10% {'Migs arm.001': 0.21}
+FACES S08 medium {'Migs face': 0.89}
+READ S08 medium ok
+SHOT TIME S08 medium 3.6 s 14 frames
+SHOT 3/4 S09 medium face sideways to the audience -> side -50.0
+LEAD S09 medium can_lead False moving False track False kind medium motion None
+MOVE S09 medium arc
+MOVE S09 medium arc
+MOVE S09 medium arc
+MOVE S09 medium arc
+MOVE S09 medium arc
+MOVE S09 medium arc
+MOVE S09 medium arc
+SHOT VALIDATE S09 medium candidate 7 passes (rank 1 failed: [] )
+CUT S09 medium new subject angle 116 size x 4.46 unread []
+SHOT S09 medium score 4.32 lens 62 el 32 pos studs [4.0, -1.6, 9.6] vis {'Lola head mesh': 0.93, 'Lola framed~': 1.0, 'Lola safe~': 1.0, 'Lola eyes~': 1.0, 'fg~': 0.0, 'fgb~': 0.0, 'body~': 0.45, 'other~': 0.0, 'limbs~': 0.28, 'Lola front~': 0.89} occ>10% {'Lola arm': 0.14, 'Lola arm.001': 0.12}
+FACES S09 medium {'Lola face': 1.0}
+READ S09 medium ok
+SHOT TIME S09 medium 4.2 s 22 frames
+TIMING {'beats': 12.0, 'cleanup': 21.2, 'shots': 26.1, 'gates_vfx': 11.3}
+CUTS [(22, 63.4, 2.65, 'ok'), (55, 33.3, 3.23, 'ok'), (74, 90.3, 1.01, 'ok'), (108, 74.3, 1.25, 'ok'), (125, 117.1, 1.28, 'ok'), (181, 118.6, 3.14, 'ok'), (223, 79.2, 1.03, 'ok'), (237, 115.9, 1062.49, 'ok')]
+L1CAM {'faces': (True, 0.81), 'geometry': (True, 0), 'empty_frames': (True, 0), 'tilt': (True, [0.0, 16.2, 32.2]), 'jump_cuts': (True, 0), 'mode': (True, 'no camera mode set (default grammar)')}
+Info: Saved as "scene.blend"
+RENDER DEVICE OPTIX | NVIDIA GeForce GTX 1060 6GB
+RENDER mid: 0 of 1 frames already on disk
+01:44.562  render           | Saved: 'C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s04\out\mid\0112.png'
+MID frame 112 done 26s
+REPORT PASS | hits 0 worst 0.0cm | slide 1.5cm | cuts OK | build 70.8s | render 25.6s | 
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

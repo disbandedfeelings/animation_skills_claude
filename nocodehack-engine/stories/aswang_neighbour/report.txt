@@ -1,0 +1,4 @@
+s01 REPORT skipped
+s02 REPORT skipped
+s03 REPORT skipped
+s04 REPORT PASS | hits 0 worst 0.0cm | slide 1.5cm | cuts OK | build 70.8s | render 25.6s | 

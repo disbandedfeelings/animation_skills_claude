@@ -1,0 +1,613 @@
+{
+ "short": "The new neighbour s01",
+ "tier": "draft",
+ "notes": [
+  "set open on ['-x', '+x', '+y']: cameras may stand outside it",
+  "auto mood warm {'dramatic': 1, 'cool': 0, 'warm': 3}",
+  "auto acting: t0 Rosa opens in stand_c",
+  "auto acting: t5.5 Lola idle life: stand_b",
+  "face: t0.3 Lola neutral -> neutral 0.20 = neutral",
+  "face: t1.6 Migs laugh -> laugh 0.90 = laugh",
+  "face: t3.0 Lola angry -> angry 0.60 = angry",
+  "face: t3.4 Migs sheepish -> sheepish 0.40 = sheepish",
+  "face: t5.0 Migs o -> shock 0.60 = o",
+  "face: t6.1 Rosa grin -> joy 0.55 = grin",
+  "face: t7.8 Migs joy -> joy 0.70 = joy",
+  "face: t8.4 Lola disgust -> disgust 0.60 = disgust",
+  "face: t8.9 Rosa smug -> smug 0.45 = smug",
+  "t4.8 Rosa walk retimed +0.92s (approach)",
+  "t7.917 Rosa give bowl retimed +0.50s (approach)",
+  "Migs steps to handoff distance (3.3 -> 3.6 studs)",
+  "t7.917 Rosa give bowl retimed +0.54s (approach)",
+  "Migs: own-torso arm corner allowed (rigid R6 limit)",
+  "Rosa: own hair accessory brush (<= 10 cm) allowed (rigid R6 limit)",
+  "Rosa: own-torso arm corner allowed (rigid R6 limit)",
+  "shot at 4.7s (3.1s) split into 2 for rhythm",
+  "t9.76 reaction close-up on Migs (joy)",
+  "ECU on Migs at 9.659s (punchline beat t9.759)"
+ ],
+ "face_family": {
+  "Migs": "drawn",
+  "Lola": "drawn",
+  "Rosa": "drawn"
+ },
+ "face_req": [
+  [
+   0.292,
+   "Lola",
+   "neutral"
+  ],
+  [
+   1.583,
+   "Migs",
+   "laugh"
+  ],
+  [
+   3.0,
+   "Lola",
+   "angry"
+  ],
+  [
+   3.417,
+   "Migs",
+   "sheepish"
+  ],
+  [
+   5.917,
+   "Migs",
+   "shock"
+  ],
+  [
+   7.0,
+   "Rosa",
+   "joy"
+  ],
+  [
+   9.75,
+   "Migs",
+   "joy"
+  ],
+  [
+   10.375,
+   "Lola",
+   "disgust"
+  ],
+  [
+   10.875,
+   "Rosa",
+   "smug"
+  ]
+ ],
+ "walks": [
+  {
+   "who": "Rosa",
+   "f0": 115,
+   "f1": 160,
+   "slide_cm": 0,
+   "run": false,
+   "stride": true
+  }
+ ],
+ "timeline_events": [
+  {
+   "kind": "retime",
+   "t": 4.8,
+   "who": "Rosa",
+   "dl": 0.917
+  },
+  {
+   "kind": "retime",
+   "t": 7.917,
+   "who": "Rosa",
+   "dl": 0.5
+  },
+  {
+   "kind": "retime",
+   "t": 7.917,
+   "who": "Rosa",
+   "dl": 0.542
+  }
+ ],
+ "touch_spans": [
+  [
+   "Rosa",
+   "Migs",
+   201,
+   224
+  ]
+ ],
+ "holds": [
+  [
+   "Rosa",
+   "R",
+   "bowl",
+   0,
+   215
+  ],
+  [
+   "Migs",
+   "L",
+   "bowl",
+   216,
+   296
+  ]
+ ],
+ "camera_mode": "story_cuts",
+ "cam_shots": {
+  "S01 full": {
+   "kind": "full",
+   "on": [
+    "Lola",
+    "Migs"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S02 close": {
+   "kind": "close",
+   "on": [
+    "Migs"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S03 medium": {
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ],
+   "angle": "low",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S04 full": {
+   "kind": "full",
+   "on": [
+    "Rosa"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S05 medium": {
+   "kind": "medium",
+   "on": [
+    "Rosa"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S06 full": {
+   "kind": "full",
+   "on": [
+    "Rosa",
+    "Migs"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S07 close": {
+   "kind": "close",
+   "on": [
+    "Migs"
+   ],
+   "angle": null,
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S08 medium": {
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S09 medium": {
+   "kind": "medium",
+   "on": [
+    "Rosa"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  }
+ },
+ "foot_slide": {
+  "Migs": 0.1,
+  "Lola": 0.0,
+  "Rosa": 0.5
+ },
+ "faces": {
+  "Migs": {
+   "distinct": 5,
+   "max_run": 1,
+   "hold_max_s": 1.42,
+   "hold_before_s": 1.79,
+   "seq": [
+    "smile",
+    "laugh",
+    "sheepish",
+    "o",
+    "joy"
+   ],
+   "closes": [
+    [
+     36,
+     69
+    ],
+    [
+     232,
+     245
+    ]
+   ]
+  },
+  "Lola": {
+   "distinct": 3,
+   "max_run": 2,
+   "hold_max_s": 1.25,
+   "hold_before_s": 1.58,
+   "seq": [
+    "neutral",
+    "neutral",
+    "angry",
+    "disgust"
+   ],
+   "closes": []
+  },
+  "Rosa": {
+   "distinct": 3,
+   "max_run": 1,
+   "hold_max_s": 1.25,
+   "hold_before_s": 1.79,
+   "seq": [
+    "smile",
+    "grin",
+    "smug"
+   ],
+   "closes": []
+  }
+ },
+ "timing": {
+  "beats": 43.4,
+  "cleanup": 33.3,
+  "shots": 46.3,
+  "gates_vfx": 13.4
+ },
+ "pen_hits": 0,
+ "pen_worst_cm": 0.0,
+ "pen_where": [],
+ "jump_cuts": [],
+ "visibility": {
+  "S01 full": {
+   "Lola head mesh": 1.0,
+   "Migs head mesh~": 1.0,
+   "Lola face": 1.0,
+   "Migs face~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0,
+   "Lola front~": 0.83
+  },
+  "S02 close": {
+   "Migs head mesh": 0.89,
+   "Migs face": 1.0,
+   "Migs framed~": 1.0,
+   "Migs safe~": 1.0,
+   "Migs eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0,
+   "body~": 0.38,
+   "other~": 0.03,
+   "limbs~": 0.1,
+   "Migs front~": 0.88
+  },
+  "S03 medium": {
+   "Lola head mesh": 1.0,
+   "Lola face": 1.0,
+   "Lola framed~": 1.0,
+   "Lola safe~": 1.0,
+   "Lola eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0,
+   "body~": 0.35,
+   "other~": 0.0,
+   "limbs~": 0.25,
+   "Lola front~": 0.52
+  },
+  "S04 full": {
+   "Rosa head mesh": 0.96,
+   "Rosa face~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.02,
+   "other~": 0.1
+  },
+  "S05 medium": {
+   "Rosa head mesh": 0.81,
+   "Rosa face": 1.0,
+   "Rosa framed~": 1.0,
+   "Rosa safe~": 1.0,
+   "Rosa eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.02,
+   "body~": 0.27,
+   "other~": 0.0,
+   "limbs~": 0.22,
+   "Rosa front~": 0.71
+  },
+  "S06 full": {
+   "Rosa head mesh": 0.7,
+   "Migs head mesh~": 0.56,
+   "Rosa face~": 1.0,
+   "Migs face~": 0.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0
+  },
+  "S07 close": {
+   "Migs head mesh": 0.56,
+   "Migs face": 1.0,
+   "Migs eyes~": 0.5,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0,
+   "body~": 0.4,
+   "other~": 0.0,
+   "limbs~": 0.12,
+   "Migs front~": 0.57
+  },
+  "S08 medium": {
+   "Lola head mesh": 0.89,
+   "Lola face": 1.0,
+   "Lola framed~": 1.0,
+   "Lola safe~": 1.0,
+   "Lola eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0,
+   "body~": 0.45,
+   "other~": 0.0,
+   "limbs~": 0.37,
+   "Lola front~": 0.7
+  },
+  "S09 medium": {
+   "Rosa head mesh": 0.89,
+   "Rosa face": 1.0,
+   "Rosa framed~": 1.0,
+   "Rosa safe~": 1.0,
+   "Rosa eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "bg~": 0.0,
+   "body~": 0.45,
+   "other~": 0.0,
+   "limbs~": 0.27,
+   "Rosa front~": 0.94
+  }
+ },
+ "frames": 297,
+ "build_s": 136.7,
+ "L1": {
+  "ok": false,
+  "checks": {
+   "move.gait.arm_swing": {
+    "ok": true,
+    "value": 19.09,
+    "limit": 34.0,
+    "where": "Rosa walk f115-160 L"
+   },
+   "move.gait.zombie": {
+    "ok": true,
+    "value": 19.09,
+    "limit": 40.0,
+    "where": "Rosa walk f115-160 L f121 raised"
+   },
+   "move.gait.stiff_arm": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.arm_out": {
+    "ok": true,
+    "value": 1.5,
+    "limit": 22.0,
+    "where": "Rosa walk f115-160 L f115"
+   },
+   "move.gait.leg_spread": {
+    "ok": true,
+    "value": 42.43,
+    "limit": 58.0,
+    "where": "Rosa walk f115-160 f121"
+   },
+   "move.gait.leg_out": {
+    "ok": true,
+    "value": 4.62,
+    "limit": 14.0,
+    "where": "Rosa walk f115-160 f118"
+   },
+   "move.gait.bob": {
+    "ok": true,
+    "value": 0.03,
+    "limit": 0.11,
+    "where": "Rosa walk f115-160"
+   },
+   "move.gait.shuffle": {
+    "ok": true,
+    "value": 0.29,
+    "limit": 0.85,
+    "where": "Rosa walk f115-160 (7 frames in place)"
+   },
+   "move.gait.cam_loom": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.crowd.overlap": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.03,
+    "where": ""
+   },
+   "face.family": {
+    "ok": true,
+    "value": {
+     "Migs": "drawn",
+     "Lola": "drawn",
+     "Rosa": "drawn"
+    },
+    "limit": "1 family per character"
+   },
+   "face.one_face": {
+    "ok": true,
+    "value": 0,
+    "limit": 0
+   },
+   "face.texture": {
+    "ok": true,
+    "value": "all loaded, on the head",
+    "limit": "image + on head"
+   },
+   "face.twins": {
+    "ok": true,
+    "value": "talk + blink twins for every face",
+    "limit": "_talk + _shut"
+   },
+   "face.twin_eyes": {
+    "ok": true,
+    "value": "every talk twin keeps its base eyes + brows",
+    "limit": "iou >= 0.9"
+   },
+   "face.twin_mouth": {
+    "ok": true,
+    "value": "every talk twin keeps its base mouth mood",
+    "limit": "frown stays a frown"
+   },
+   "face.one_decal": {
+    "ok": true,
+    "value": "one decal per character and emotion",
+    "limit": 1
+   },
+   "face.close_hold": {
+    "ok": true,
+    "value": 1.42,
+    "limit": 1.5
+   },
+   "face.emotions": {
+    "ok": true,
+    "value": "9 honored",
+    "limit": "written emotion shown"
+   },
+   "cam.faces": {
+    "ok": false,
+    "value": [
+     "S06 full f188-231 Rosa: face on 27% of the frames, face lost 32 frames in a row"
+    ],
+    "limit": "face share >= 0.75, lost <= 10 frames, unread() clean"
+   },
+   "cam.geometry": {
+    "ok": true,
+    "value": 0,
+    "limit": "lens outside furniture / bodies / walls"
+   },
+   "cam.empty_frames": {
+    "ok": true,
+    "value": 0,
+    "limit": "ceiling <= 0.4, flat < 0.92, subject in frame"
+   },
+   "cam.tilt": {
+    "ok": true,
+    "value": [
+     0.0,
+     12.2,
+     40.2
+    ],
+    "limit": "roll 3.0, up 30.0, down 55.0 deg"
+   },
+   "cam.jump_cuts": {
+    "ok": true,
+    "value": 0,
+    "limit": "same focus: >= 30 deg or >= 1.4x"
+   },
+   "cam.mode": {
+    "ok": true,
+    "value": "no camera mode set (default grammar)",
+    "limit": "-"
+   },
+   "acc.attach": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.attach_rot": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.5,
+    "where": ""
+   },
+   "acc.fit_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.02,
+    "where": ""
+   },
+   "acc.body_clip": {
+    "ok": true,
+    "value": 0.0744,
+    "limit": 0.1,
+    "where": "Rosa hair 7.4 cm in Rosa arm f150"
+   },
+   "acc.hat_poke": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.acc_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.0,
+    "where": ""
+   },
+   "acc.tool_grip": {
+    "ok": false,
+    "value": 1.7779,
+    "limit": 0.01,
+    "where": "bowl drift f222"
+   },
+   "acc.tool_clip": {
+    "ok": false,
+    "value": 0.1364,
+    "limit": 0.02,
+    "where": "bowl 13.6 cm in Rosa torso f146"
+   }
+  }
+ },
+ "gates": "PASS",
+ "render": {
+  "frames": 297,
+  "s": 84.8,
+  "s_per_frame": 0.29
+ },
+ "video": "C:\\Users\\eunso\\Documents\\roblox_niche\\nocodehack-engine\\stories\\aswang_neighbour\\scenes\\s01\\draft.mp4"
+}

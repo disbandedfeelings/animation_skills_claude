@@ -1,0 +1,468 @@
+{
+ "short": "The new neighbour s02",
+ "tier": "mid",
+ "face_family": {
+  "Lola": "drawn",
+  "Migs": "drawn"
+ },
+ "notes": [
+  "auto acting: t0 Lola opens in stand_a",
+  "auto acting: t0 Migs opens in stand_b",
+  "auto acting: t3.3 Migs idle life: stand_b",
+  "face: t0.2 Lola disgust -> disgust 0.60 = disgust",
+  "face: t0.8 Migs confused -> confused 0.40 = confused",
+  "face: t4.2 Lola smug -> smug 0.45 = smug",
+  "face: t4.7 Migs confused -> confused 0.40 = confused",
+  "t1.5 Lola walk retimed +0.67s (approach)",
+  "t4.867 Lola turn retimed +1.00s (approach)",
+  "shot at 1.4s (3.4s) split into 3 for rhythm"
+ ],
+ "face_req": [
+  [
+   0.208,
+   "Lola",
+   "disgust"
+  ],
+  [
+   0.792,
+   "Migs",
+   "confused"
+  ],
+  [
+   4.875,
+   "Lola",
+   "smug"
+  ],
+  [
+   6.375,
+   "Migs",
+   "confused"
+  ]
+ ],
+ "walks": [
+  {
+   "who": "Lola",
+   "f0": 48,
+   "f1": 87,
+   "slide_cm": 0,
+   "run": false,
+   "stride": true
+  }
+ ],
+ "timeline_events": [
+  {
+   "kind": "retime",
+   "t": 1.5,
+   "who": "Lola",
+   "dl": 0.667
+  },
+  {
+   "kind": "retime",
+   "t": 4.867,
+   "who": "Lola",
+   "dl": 1.0
+  }
+ ],
+ "holds": [
+  [
+   "Lola",
+   "R",
+   "garlic",
+   95,
+   173
+  ]
+ ],
+ "camera_mode": "story_cuts",
+ "cam_shots": {
+  "S01 medium": {
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S02 medium": {
+   "kind": "medium",
+   "on": [
+    "Migs"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S03 full": {
+   "kind": "full",
+   "on": [
+    "Lola"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S04 medium": {
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S05 full": {
+   "kind": "full",
+   "on": [
+    "Lola"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S06 medium": {
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ],
+   "angle": "low",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S07 close": {
+   "kind": "close",
+   "on": [
+    "Migs"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  }
+ },
+ "foot_slide": {
+  "Lola": 0.1,
+  "Migs": 0.0
+ },
+ "faces": {
+  "Lola": {
+   "distinct": 3,
+   "max_run": 1,
+   "hold_max_s": 1.25,
+   "hold_before_s": 1.46,
+   "seq": [
+    "neutral",
+    "disgust",
+    "smug"
+   ],
+   "closes": []
+  },
+  "Migs": {
+   "distinct": 2,
+   "max_run": 2,
+   "hold_max_s": 0.79,
+   "hold_before_s": 0.79,
+   "seq": [
+    "smile",
+    "confused",
+    "confused"
+   ],
+   "closes": [
+    [
+     150,
+     173
+    ]
+   ]
+  }
+ },
+ "timing": {
+  "beats": 10.4,
+  "cleanup": 12.9,
+  "shots": 53.7,
+  "gates_vfx": 6.7
+ },
+ "pen_hits": 0,
+ "pen_worst_cm": 0.0,
+ "pen_where": [],
+ "jump_cuts": [],
+ "visibility": {
+  "S01 medium": {
+   "Lola head mesh": 0.89,
+   "Lola face": 0.89,
+   "Lola framed~": 1.0,
+   "Lola safe~": 1.0,
+   "Lola eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.45,
+   "other~": 0.0,
+   "limbs~": 0.28,
+   "Lola front~": 0.71
+  },
+  "S02 medium": {
+   "Migs head mesh": 0.93,
+   "Migs face": 1.0,
+   "Migs framed~": 1.0,
+   "Migs safe~": 1.0,
+   "Migs eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.5,
+   "other~": 0.0,
+   "limbs~": 0.33,
+   "Migs front~": 0.89
+  },
+  "S03 full": {
+   "Lola head mesh": 0.89,
+   "Lola face~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "other~": 0.0
+  },
+  "S04 medium": {
+   "Lola head mesh": 1.0,
+   "Lola face": 1.0,
+   "Lola framed~": 1.0,
+   "Lola safe~": 1.0,
+   "Lola eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.03,
+   "body~": 0.4,
+   "other~": 0.0,
+   "limbs~": 0.28,
+   "Lola front~": 0.79
+  },
+  "S05 full": {
+   "Lola head mesh": 0.74,
+   "Lola face": 0.78,
+   "fg~": 0.0,
+   "fgb~": 0.05,
+   "other~": 0.0,
+   "Lola front~": 0.64
+  },
+  "S06 medium": {
+   "Lola head mesh": 0.85,
+   "Lola face": 1.0,
+   "Lola framed~": 1.0,
+   "Lola safe~": 1.0,
+   "Lola eyes~": 0.93,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.47,
+   "other~": 0.0,
+   "limbs~": 0.33,
+   "Lola front~": 0.59
+  },
+  "S07 close": {
+   "Migs head mesh": 0.93,
+   "Migs face": 1.0,
+   "Migs framed~": 1.0,
+   "Migs safe~": 1.0,
+   "Migs eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.43,
+   "other~": 0.0,
+   "limbs~": 0.03,
+   "Migs front~": 0.95
+  }
+ },
+ "frames": 174,
+ "build_s": 84.0,
+ "L1": {
+  "ok": true,
+  "checks": {
+   "move.gait.arm_swing": {
+    "ok": true,
+    "value": 20.64,
+    "limit": 34.0,
+    "where": "Lola walk f48-87 L"
+   },
+   "move.gait.zombie": {
+    "ok": true,
+    "value": 20.64,
+    "limit": 40.0,
+    "where": "Lola walk f48-87 R f54 raised"
+   },
+   "move.gait.stiff_arm": {
+    "ok": true,
+    "value": 3.0,
+    "limit": 9.0,
+    "where": "Lola walk f48-87 L held at 8 deg, f84"
+   },
+   "move.gait.arm_out": {
+    "ok": true,
+    "value": 15.32,
+    "limit": 22.0,
+    "where": "Lola walk f48-87 L f81"
+   },
+   "move.gait.leg_spread": {
+    "ok": true,
+    "value": 45.87,
+    "limit": 58.0,
+    "where": "Lola walk f48-87 f54"
+   },
+   "move.gait.leg_out": {
+    "ok": true,
+    "value": 1.26,
+    "limit": 14.0,
+    "where": "Lola walk f48-87 f77"
+   },
+   "move.gait.bob": {
+    "ok": true,
+    "value": 0.03,
+    "limit": 0.11,
+    "where": "Lola walk f48-87"
+   },
+   "move.gait.shuffle": {
+    "ok": true,
+    "value": 0.5,
+    "limit": 0.85,
+    "where": "Lola walk f48-87 (12 frames in place)"
+   },
+   "move.gait.cam_loom": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.crowd.overlap": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.03,
+    "where": ""
+   },
+   "face.family": {
+    "ok": true,
+    "value": {
+     "Lola": "drawn",
+     "Migs": "drawn"
+    },
+    "limit": "1 family per character"
+   },
+   "face.one_face": {
+    "ok": true,
+    "value": 0,
+    "limit": 0
+   },
+   "face.texture": {
+    "ok": true,
+    "value": "all loaded, on the head",
+    "limit": "image + on head"
+   },
+   "face.twins": {
+    "ok": true,
+    "value": "talk + blink twins for every face",
+    "limit": "_talk + _shut"
+   },
+   "face.twin_eyes": {
+    "ok": true,
+    "value": "every talk twin keeps its base eyes + brows",
+    "limit": "iou >= 0.9"
+   },
+   "face.twin_mouth": {
+    "ok": true,
+    "value": "every talk twin keeps its base mouth mood",
+    "limit": "frown stays a frown"
+   },
+   "face.one_decal": {
+    "ok": true,
+    "value": "one decal per character and emotion",
+    "limit": 1
+   },
+   "face.close_hold": {
+    "ok": true,
+    "value": 1.0,
+    "limit": 1.5
+   },
+   "face.emotions": {
+    "ok": true,
+    "value": "4 honored",
+    "limit": "written emotion shown"
+   },
+   "cam.faces": {
+    "ok": true,
+    "value": 0.78,
+    "limit": "face share >= 0.75, lost <= 10 frames, unread() clean"
+   },
+   "cam.geometry": {
+    "ok": true,
+    "value": 0,
+    "limit": "lens outside furniture / bodies / walls"
+   },
+   "cam.empty_frames": {
+    "ok": true,
+    "value": 0,
+    "limit": "ceiling <= 0.4, flat < 0.92, subject in frame"
+   },
+   "cam.tilt": {
+    "ok": true,
+    "value": [
+     0.0,
+     2.3,
+     32.2
+    ],
+    "limit": "roll 3.0, up 30.0, down 55.0 deg"
+   },
+   "cam.jump_cuts": {
+    "ok": true,
+    "value": 0,
+    "limit": "same focus: >= 30 deg or >= 1.4x"
+   },
+   "cam.mode": {
+    "ok": true,
+    "value": "no camera mode set (default grammar)",
+    "limit": "-"
+   },
+   "acc.attach": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.attach_rot": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.5,
+    "where": ""
+   },
+   "acc.fit_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.02,
+    "where": ""
+   },
+   "acc.body_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.1,
+    "where": ""
+   },
+   "acc.hat_poke": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.acc_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.0,
+    "where": ""
+   }
+  }
+ },
+ "gates": "PASS",
+ "render": {
+  "frames": 161,
+  "s": 6156.8,
+  "s_per_frame": 38.24
+ },
+ "assemble_s": 20.5,
+ "video": "C:\\Users\\eunso\\Documents\\roblox_niche\\nocodehack-engine\\stories\\aswang_neighbour\\scenes\\s02\\mid.mp4"
+}

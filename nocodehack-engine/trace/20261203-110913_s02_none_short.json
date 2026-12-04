@@ -1,0 +1,144 @@
+{
+ "title": "The new neighbour s02",
+ "fps": 24,
+ "auto_acting": true,
+ "set": {
+  "seed": 1242554962,
+  "preset": "kitchen"
+ },
+ "seconds": 5.6,
+ "props": [
+  {
+   "name": "bowl",
+   "kind": "food-kit/bowl-soup",
+   "on": "table",
+   "at": [
+    0.6,
+    -0.6
+   ]
+  },
+  {
+   "name": "garlic",
+   "kind": "food-kit/onion",
+   "on": "counter",
+   "at": [
+    0,
+    -0.3
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.2,
+   "who": "Lola",
+   "narrate": "But Lola never ate it. She just hung *garlic* on every window.",
+   "narrate_voice": "vo/audio/line_02.wav",
+   "look": "bowl",
+   "face": "disgust"
+  },
+  {
+   "t": 0.8,
+   "who": "Migs",
+   "face": "confused",
+   "look": "Lola"
+  },
+  {
+   "t": 1.5,
+   "who": "Lola",
+   "walk": "garlic",
+   "speed": 7
+  },
+  {
+   "t": 3.3,
+   "who": "Lola",
+   "grab": {
+    "prop": "garlic",
+    "hand": "R"
+   }
+  },
+  {
+   "t": 4.2,
+   "who": "Lola",
+   "turn": "Migs",
+   "face": "smug",
+   "pose": "hold_out"
+  },
+  {
+   "t": 4.7,
+   "who": "Migs",
+   "face": "confused",
+   "pose": "shrug"
+  }
+ ],
+ "shots": [
+  {
+   "t": 0,
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ]
+  },
+  {
+   "t": 0.7,
+   "kind": "medium",
+   "on": [
+    "Migs"
+   ]
+  },
+  {
+   "t": 1.4,
+   "kind": "full",
+   "on": [
+    "Lola"
+   ],
+   "track": true
+  },
+  {
+   "t": 4.1,
+   "kind": "medium",
+   "on": [
+    "Lola"
+   ],
+   "hold": true
+  },
+  {
+   "t": 4.6,
+   "kind": "close",
+   "on": [
+    "Migs"
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Lola",
+   "shirt": "#8E3B7A",
+   "pants": "#4A3A5A",
+   "hair": "#D9D9D9",
+   "hair_style": "bun",
+   "face": "neutral",
+   "at": [
+    -6,
+    -5
+   ],
+   "yaw": 30
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Migs",
+   "shirt": "#2F6FD6",
+   "pants": "#1B2A35",
+   "hair": "#3A2E28",
+   "hair_style": "short",
+   "face": "smile",
+   "at": [
+    5,
+    -5
+   ],
+   "yaw": -40
+  }
+ ]
+}

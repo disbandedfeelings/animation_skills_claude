@@ -1,0 +1,851 @@
+{
+ "short": "His Power Was Too Dim To Matter s03",
+ "tier": "none",
+ "face_family": {
+  "Pip": "drawn",
+  "Blaze": "drawn",
+  "Ace": "drawn",
+  "Ember": "drawn",
+  "Gum": "drawn"
+ },
+ "notes": [
+  "face: t0.2 Pip o -> shock 0.60 = o",
+  "face: t2.8 Pip scared -> scared 0.75 = scared",
+  "face: t3.2 Ember scream -> shock 1.00 = scream",
+  "face: t4.0 Gum scared -> scared 1.00 = scared",
+  "face: t4.8 Blaze angry -> angry 0.60 = angry",
+  "face: t7.0 Ace angry -> angry 0.60 = angry",
+  "face: t8.7 Ace scared -> scared 0.75 = scared",
+  "face: t9.3 Ace cry -> cry 0.85 = cry",
+  "face: t10.0 Blaze scream -> angry 0.90 = angry",
+  "face: t12.1 Blaze scream -> angry 0.90 = angry",
+  "face: t13.3 Pip worry -> sad 0.35 = worry",
+  "face: t16.5 Pip scared -> scared 0.75 = scared",
+  "face: t18.5 Pip smile -> happy 0.35 = smile",
+  "t13.8 Pip walk retimed +3.62s (approach)",
+  "t18.025 Ember walk accepted alternate 27 (wait 0.00s)",
+  "t18.425 Gum walk to [-20, 2]: blocked there at arrival -> 2.2 studs to a clear spot",
+  "Ember: own hair accessory brush (<= 10 cm) allowed (rigid R6 limit)",
+  "Shadow looks at: 8.0s Ace, 12.2s Blaze, 14.6s Pip, 18.6s Ember",
+  "shot at 0s (2.6s) split into 2 for rhythm",
+  "shot at 13.2s (5.8s) split into 4 for rhythm",
+  "t4.80 story-object insert on Shadow",
+  "t3.20 cutaway to Ember (acts off screen)",
+  "t4.00 cutaway to Gum (acts off screen)",
+  "t20.12 reaction close-up on Pip (scared)",
+  "ECU on Pip at 20.025s (punchline beat t20.125)",
+  "shot at 11.4s cut on Blaze's fall (f296)",
+  "shot at 0.0s: two-shot too wide (> 8 studs apart) -> single on Pip",
+  "S03 wide at 2.6s on Pip + Shadow sheet: kept as written, but Shadow sheet is hidden from every camera position",
+  "S06 insert (engine's own cut at 4.7s): Shadow sheet is hidden from every camera position -> back to the authored shot",
+  "S16 (two-shot at 19.025s): Pip's head is hidden from every camera position; Pip's face is hidden or turned away from every camera position -> shot as a single on Pip"
+ ],
+ "face_req": [
+  [
+   0.208,
+   "Pip",
+   "shock"
+  ],
+  [
+   2.792,
+   "Pip",
+   "scared"
+  ],
+  [
+   3.208,
+   "Ember",
+   "shock"
+  ],
+  [
+   4.0,
+   "Gum",
+   "scared"
+  ],
+  [
+   4.792,
+   "Blaze",
+   "angry"
+  ],
+  [
+   7.0,
+   "Ace",
+   "angry"
+  ],
+  [
+   8.708,
+   "Ace",
+   "scared"
+  ],
+  [
+   9.292,
+   "Ace",
+   "cry"
+  ],
+  [
+   10.0,
+   "Blaze",
+   "angry"
+  ],
+  [
+   12.083,
+   "Blaze",
+   "angry"
+  ],
+  [
+   13.292,
+   "Pip",
+   "sad"
+  ],
+  [
+   20.125,
+   "Pip",
+   "scared"
+  ],
+  [
+   22.125,
+   "Pip",
+   "happy"
+  ]
+ ],
+ "fall_spans": [
+  [
+   "Ace",
+   223,
+   1493,
+   "backward"
+  ],
+  [
+   "Blaze",
+   290,
+   1493,
+   "backward"
+  ]
+ ],
+ "walks": [
+  {
+   "who": "Pip",
+   "f0": 343,
+   "f1": 475,
+   "slide_cm": 0,
+   "run": false,
+   "stride": true
+  },
+  {
+   "who": "Ember",
+   "f0": 439,
+   "f1": 559,
+   "slide_cm": 0,
+   "run": false,
+   "stride": true
+  }
+ ],
+ "timeline_events": [
+  {
+   "kind": "retime",
+   "t": 13.8,
+   "who": "Pip",
+   "dl": 3.625
+  }
+ ],
+ "errors": [
+  "t18.425 Gum walk rejected: (563, 'leg1', 'Ace leg0', 0.0514979861583047)"
+ ],
+ "holds": [],
+ "camera_mode": "story_cuts",
+ "cam_shots": {
+  "S01 wide": {
+   "kind": "wide",
+   "on": [
+    "Pip"
+   ],
+   "angle": "high",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S02 close": {
+   "kind": "close",
+   "on": [
+    "Pip"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S03 wide": {
+   "kind": "wide",
+   "on": [
+    "Pip",
+    "Shadow sheet"
+   ],
+   "angle": "low",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S04 medium": {
+   "kind": "medium",
+   "on": [
+    "Ember"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S05 close": {
+   "kind": "close",
+   "on": [
+    "Gum"
+   ],
+   "angle": "high",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S06 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": null,
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S07 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S08 full": {
+   "kind": "full",
+   "on": [
+    "Ace"
+   ],
+   "angle": "top",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S09 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": "low",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S10 wide": {
+   "kind": "wide",
+   "on": [
+    "Blaze",
+    "Shadow sheet"
+   ],
+   "angle": "top",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S11 wide": {
+   "kind": "wide",
+   "on": [
+    "Blaze",
+    "Shadow sheet"
+   ],
+   "angle": "top",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S12 full": {
+   "kind": "full",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S13 medium": {
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S14 full": {
+   "kind": "full",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S15 medium": {
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S16 wide": {
+   "kind": "wide",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S17 close": {
+   "kind": "close",
+   "on": [
+    "Pip"
+   ],
+   "angle": "high",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S18 medium": {
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S19 close": {
+   "kind": "close",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  }
+ },
+ "foot_slide": {
+  "Pip": 0.1,
+  "Blaze": 1.5,
+  "Ace": 1.5,
+  "Ember": 0.0,
+  "Gum": 0.0
+ },
+ "faces": {
+  "Pip": {
+   "distinct": 4,
+   "max_run": 1,
+   "hold_max_s": 1.42,
+   "hold_before_s": 1.46,
+   "seq": [
+    "smile",
+    "o",
+    "scared",
+    "worry",
+    "scared",
+    "smile"
+   ],
+   "closes": [
+    [
+     31,
+     61
+    ],
+    [
+     481,
+     504
+    ],
+    [
+     543,
+     580
+    ]
+   ]
+  },
+  "Blaze": {
+   "distinct": 2,
+   "max_run": 3,
+   "hold_max_s": 1.21,
+   "hold_before_s": 1.5,
+   "seq": [
+    "smug",
+    "angry",
+    "angry",
+    "angry"
+   ],
+   "closes": []
+  },
+  "Ace": {
+   "distinct": 4,
+   "max_run": 1,
+   "hold_max_s": 0.96,
+   "hold_before_s": 1.25,
+   "seq": [
+    "grin",
+    "angry",
+    "scared",
+    "cry"
+   ],
+   "closes": []
+  },
+  "Ember": {
+   "distinct": 2,
+   "max_run": 1,
+   "hold_max_s": 0.79,
+   "hold_before_s": 1.0,
+   "seq": [
+    "smile",
+    "scream"
+   ],
+   "closes": []
+  },
+  "Gum": {
+   "distinct": 2,
+   "max_run": 1,
+   "hold_max_s": 0.71,
+   "hold_before_s": 1.0,
+   "seq": [
+    "joy",
+    "scared"
+   ],
+   "closes": [
+    [
+     94,
+     112
+    ]
+   ]
+  }
+ },
+ "timing": {
+  "beats": 1575.9,
+  "cleanup": 126.4,
+  "shots": 323.9,
+  "gates_vfx": 195.9
+ },
+ "pen_hits": 0,
+ "pen_worst_cm": 0.0,
+ "pen_where": [],
+ "jump_cuts": [],
+ "visibility": {
+  "S01 wide": {
+   "Pip head mesh": 0.96,
+   "Pip face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "other~": 0.05,
+   "Pip front~": 0.8
+  },
+  "S02 close": {
+   "Pip head mesh": 0.89,
+   "Pip face": 1.0,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.3,
+   "other~": 0.0,
+   "limbs~": 0.0,
+   "Pip front~": 0.63
+  },
+  "S03 wide": {
+   "Pip head mesh": 0.81,
+   "Shadow sheet": 0.04,
+   "Pip face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.67,
+   "Pip front~": 0.53
+  },
+  "S04 medium": {
+   "Ember head mesh": 0.93,
+   "Ember face": 1.0,
+   "Ember framed~": 1.0,
+   "Ember safe~": 1.0,
+   "Ember eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.47,
+   "other~": 0.0,
+   "limbs~": 0.27,
+   "Ember front~": 0.69
+  },
+  "S05 close": {
+   "Gum head mesh": 0.85,
+   "Gum face": 0.89,
+   "Gum framed~": 1.0,
+   "Gum safe~": 1.0,
+   "Gum eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.38,
+   "other~": 0.0,
+   "limbs~": 0.17,
+   "Gum front~": 0.64
+  },
+  "S06 medium": {
+   "Blaze head mesh": 0.93,
+   "Blaze face": 1.0,
+   "Blaze framed~": 0.0,
+   "Blaze safe~": 1.0,
+   "Blaze eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.3,
+   "other~": 0.03,
+   "limbs~": 0.28,
+   "Blaze front~": 0.75
+  },
+  "S07 medium": {
+   "Blaze head mesh": 0.89,
+   "Blaze face": 1.0,
+   "Blaze framed~": 0.0,
+   "Blaze safe~": 1.0,
+   "Blaze eyes~": 0.86,
+   "fg~": 0.0,
+   "fgb~": 0.02,
+   "body~": 0.45,
+   "other~": 0.0,
+   "limbs~": 0.25,
+   "Blaze front~": 0.53
+  },
+  "S08 full": {
+   "Ace head mesh": 0.41,
+   "Ace face~": 0.0,
+   "fg~": 0.02,
+   "fgb~": 0.05,
+   "other~": 0.05
+  },
+  "S09 medium": {
+   "Blaze head mesh": 0.67,
+   "Blaze face": 1.0,
+   "Blaze framed~": 0.0,
+   "Blaze safe~": 1.0,
+   "Blaze eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.12,
+   "body~": 0.5,
+   "other~": 0.0,
+   "limbs~": 0.22,
+   "Blaze front~": 0.62
+  },
+  "S10 wide": {
+   "Blaze head mesh": 0.78,
+   "Shadow sheet": 0.96,
+   "Blaze face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.05,
+   "Blaze front~": 0.7
+  },
+  "S11 wide": {
+   "Blaze head mesh": 0.74,
+   "Shadow sheet": 0.93,
+   "Blaze face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.07,
+   "Blaze front~": 0.73
+  },
+  "S12 full": {
+   "Pip head mesh": 0.89,
+   "Pip face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "other~": 0.08,
+   "Pip front~": 0.91
+  },
+  "S13 medium": {
+   "Pip head mesh": 0.74,
+   "Pip face": 1.0,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.33,
+   "other~": 0.0,
+   "limbs~": 0.23,
+   "Pip front~": 0.8
+  },
+  "S14 full": {
+   "Pip head mesh": 0.78,
+   "Pip face~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.05,
+   "other~": 0.08
+  },
+  "S15 medium": {
+   "Pip head mesh": 0.67,
+   "Pip face": 1.0,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.48,
+   "other~": 0.0,
+   "limbs~": 0.32,
+   "Pip front~": 0.97
+  },
+  "S16 wide": {
+   "Pip head mesh": 0.78,
+   "Pip face~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "other~": 0.0
+  },
+  "S17 close": {
+   "Pip head mesh": 0.78,
+   "Pip face": 0.78,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.32,
+   "other~": 0.0,
+   "limbs~": 0.0,
+   "Pip front~": 0.86
+  },
+  "S18 medium": {
+   "Pip head mesh": 0.81,
+   "Pip face": 1.0,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 0.5,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.4,
+   "other~": 0.0,
+   "limbs~": 0.08,
+   "Pip front~": 0.51
+  },
+  "S19 close": {
+   "Pip head mesh": 1.0,
+   "Pip face": 1.0,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.25,
+   "other~": 0.0,
+   "limbs~": 0.13,
+   "Pip front~": 0.98
+  }
+ },
+ "frames": 581,
+ "build_s": 2223.2,
+ "L1": {
+  "ok": false,
+  "checks": {
+   "move.gait.arm_swing": {
+    "ok": true,
+    "value": 25.05,
+    "limit": 34.0,
+    "where": "Ember walk f439-559 L"
+   },
+   "move.gait.zombie": {
+    "ok": true,
+    "value": 25.05,
+    "limit": 40.0,
+    "where": "Ember walk f439-559 R f517 raised"
+   },
+   "move.gait.stiff_arm": {
+    "ok": true,
+    "value": 1.0,
+    "limit": 9.0,
+    "where": "Pip walk f343-475 R held at -24 deg, f349"
+   },
+   "move.gait.arm_out": {
+    "ok": true,
+    "value": 0.42,
+    "limit": 22.0,
+    "where": "Pip walk f343-475 R f343"
+   },
+   "move.gait.leg_spread": {
+    "ok": true,
+    "value": 55.66,
+    "limit": 58.0,
+    "where": "Ember walk f439-559 f445"
+   },
+   "move.gait.leg_out": {
+    "ok": true,
+    "value": 7.45,
+    "limit": 14.0,
+    "where": "Ember walk f439-559 f501"
+   },
+   "move.gait.bob": {
+    "ok": true,
+    "value": 0.05,
+    "limit": 0.11,
+    "where": "Pip walk f343-475"
+   },
+   "move.gait.shuffle": {
+    "ok": true,
+    "value": 0.29,
+    "limit": 0.85,
+    "where": "Pip walk f343-475 (7 frames in place)"
+   },
+   "move.gait.cam_loom": {
+    "ok": true,
+    "value": 1.42,
+    "limit": 1.45,
+    "where": "Pip walk f343-475 f386 cam 3.1 m"
+   },
+   "move.crowd.overlap": {
+    "ok": false,
+    "value": 0.594,
+    "limit": 0.03,
+    "where": "Ace arm x Ember leg f474"
+   },
+   "face.family": {
+    "ok": true,
+    "value": {
+     "Pip": "drawn",
+     "Blaze": "drawn",
+     "Ace": "drawn",
+     "Ember": "drawn",
+     "Gum": "drawn"
+    },
+    "limit": "1 family per character"
+   },
+   "face.one_face": {
+    "ok": true,
+    "value": 0,
+    "limit": 0
+   },
+   "face.texture": {
+    "ok": true,
+    "value": "all loaded, on the head",
+    "limit": "image + on head"
+   },
+   "face.twins": {
+    "ok": true,
+    "value": "talk + blink twins for every face",
+    "limit": "_talk + _shut"
+   },
+   "face.twin_eyes": {
+    "ok": true,
+    "value": "every talk twin keeps its base eyes + brows",
+    "limit": "iou >= 0.9"
+   },
+   "face.twin_mouth": {
+    "ok": true,
+    "value": "every talk twin keeps its base mouth mood",
+    "limit": "frown stays a frown"
+   },
+   "face.one_decal": {
+    "ok": true,
+    "value": "one decal per character and emotion",
+    "limit": 1
+   },
+   "face.close_hold": {
+    "ok": true,
+    "value": 1.21,
+    "limit": 1.5
+   },
+   "face.emotions": {
+    "ok": true,
+    "value": "13 honored",
+    "limit": "written emotion shown"
+   },
+   "cam.faces": {
+    "ok": false,
+    "value": [
+     "S03 wide f62-73 Pip: face on 67% of the frames",
+     "S06 medium f113-129 Blaze: head cropped",
+     "S07 medium f130-165 Blaze: head cropped",
+     "S08 full f166-237 Ace: face on 33% of the frames, face lost 26 frames in a row"
+    ],
+    "limit": "face share >= 0.75, lost <= 10 frames, unread() clean"
+   },
+   "cam.geometry": {
+    "ok": true,
+    "value": 0,
+    "limit": "lens outside furniture / bodies / walls"
+   },
+   "cam.empty_frames": {
+    "ok": true,
+    "value": 0,
+    "limit": "ceiling <= 0.4, flat < 0.92, subject in frame"
+   },
+   "cam.tilt": {
+    "ok": true,
+    "value": [
+     0.0,
+     22.2,
+     40.2
+    ],
+    "limit": "roll 3.0, up 30.0, down 55.0 deg"
+   },
+   "cam.jump_cuts": {
+    "ok": true,
+    "value": 0,
+    "limit": "same focus: >= 30 deg or >= 1.4x"
+   },
+   "cam.mode": {
+    "ok": true,
+    "value": "no camera mode set (default grammar)",
+    "limit": "-"
+   },
+   "acc.attach": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.attach_rot": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.5,
+    "where": ""
+   },
+   "acc.fit_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.02,
+    "where": ""
+   },
+   "acc.body_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.1,
+    "where": ""
+   },
+   "acc.hat_poke": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.acc_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.0,
+    "where": ""
+   }
+  }
+ },
+ "gates": [
+  "t18.425 Gum walk rejected: (563, 'leg1', 'Ace leg0', 0.0514979861583047)",
+  "hidden ['S03 wide:Shadow sheet']"
+ ]
+}

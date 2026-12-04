@@ -1,0 +1,619 @@
+{
+ "short": "His Power Was Too Dim To Matter s02",
+ "tier": "draft",
+ "notes": [
+  "auto mood cool {'dramatic': 0, 'cool': 4, 'warm': 1}",
+  "Pip start was not clear -> moved 2.0 studs",
+  "t9.6 Blaze gloat: auto face smug",
+  "face: t2.4 Pip confused -> confused 0.40 = confused",
+  "face: t3.3 Pip sad -> sad 0.50 = sad",
+  "face: t5.6 Blaze smug -> smug 0.45 = smug",
+  "face: t8.6 Blaze laugh -> laugh 0.90 = laugh",
+  "face: t9.0 Pip worry -> sad 0.60 = worry",
+  "face: t9.6 Blaze smug -> smug 0.70 = smug",
+  "face: t10.3 Pip sad -> sad 0.50 = sad",
+  "t7.0 Blaze walk routed around obstacles (3 turns)",
+  "t7.0 Blaze walk retimed +4.00s (approach)",
+  "t12.6 gesture Blaze point_R R: 36.4 cm over -> raise 80 out 3 (clear)",
+  "t13.0 gesture Pip cower R: 157.2 cm over -> raise 118 out -84 (clear)",
+  "shot at 3.2s (2.3s) split into 2 for rhythm",
+  "shot at 6.9s (5.6s) split into 4 for rhythm",
+  "shot at 0.0s: two-shot too wide (> 8 studs apart) -> single on Pip",
+  "S03 medium at 2.3s on Pip: kept as written, but face turned away",
+  "S07 full at 6.9s on Blaze + Pip: kept as written, but face turned away",
+  "S12 (close on Pip at 14.2s): the face leaves the frame or drops into the caption zone on 100 % of the frames (the character moves) -> shot as a medium",
+  "S12 medium at 14.2s on Pip: kept as written, but face turned away",
+  "crowd: 6 of 6 extras placed (back)"
+ ],
+ "face_family": {
+  "Pip": "drawn",
+  "Blaze": "drawn"
+ },
+ "walks": [
+  {
+   "who": "Pip",
+   "f0": 5,
+   "f1": 29,
+   "slide_cm": 0,
+   "run": false,
+   "stride": false
+  },
+  {
+   "who": "Blaze",
+   "f0": 186,
+   "f1": 294,
+   "slide_cm": 0,
+   "run": false,
+   "stride": false
+  }
+ ],
+ "face_req": [
+  [
+   2.417,
+   "Pip",
+   "confused"
+  ],
+  [
+   3.292,
+   "Pip",
+   "sad"
+  ],
+  [
+   5.583,
+   "Blaze",
+   "smug"
+  ],
+  [
+   12.583,
+   "Blaze",
+   "laugh"
+  ],
+  [
+   13.0,
+   "Pip",
+   "sad"
+  ],
+  [
+   13.583,
+   "Blaze",
+   "smug"
+  ],
+  [
+   14.292,
+   "Pip",
+   "sad"
+  ]
+ ],
+ "timeline_events": [
+  {
+   "kind": "retime",
+   "t": 7.0,
+   "who": "Blaze",
+   "dl": 4.0
+  }
+ ],
+ "holds": [],
+ "camera_mode": "story_cuts",
+ "cam_shots": {
+  "S01 wide": {
+   "kind": "wide",
+   "on": [
+    "Pip"
+   ],
+   "angle": "high",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S02 full": {
+   "kind": "full",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S03 medium": {
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S04 close": {
+   "kind": "close",
+   "on": [
+    "Pip"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S05 medium": {
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S06 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": "low",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S07 full": {
+   "kind": "full",
+   "on": [
+    "Blaze",
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S08 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": "low",
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S09 full": {
+   "kind": "full",
+   "on": [
+    "Blaze",
+    "Pip"
+   ],
+   "angle": null,
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S10 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": null,
+   "auto": true,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S11 medium": {
+   "kind": "medium",
+   "on": [
+    "Blaze",
+    "Pip"
+   ],
+   "angle": "low",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  },
+  "S12 medium": {
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "angle": "high",
+   "auto": false,
+   "ots_cam": false,
+   "follow_cam": false
+  }
+ },
+ "foot_slide": {
+  "Pip": 0.2,
+  "Blaze": 1.2
+ },
+ "faces": {
+  "Pip": {
+   "distinct": 4,
+   "max_run": 1,
+   "hold_max_s": 1.29,
+   "hold_before_s": 1.29,
+   "seq": [
+    "smile",
+    "confused",
+    "sad",
+    "worry",
+    "sad"
+   ],
+   "closes": [
+    [
+     77,
+     103
+    ],
+    [
+     341,
+     373
+    ]
+   ]
+  },
+  "Blaze": {
+   "distinct": 2,
+   "max_run": 2,
+   "hold_max_s": 1.42,
+   "hold_before_s": 1.42,
+   "seq": [
+    "smug",
+    "smug",
+    "laugh",
+    "smug"
+   ],
+   "closes": []
+  }
+ },
+ "timing": {
+  "beats": 35.6,
+  "cleanup": 23.6,
+  "shots": 288.2,
+  "gates_vfx": 57.2
+ },
+ "pen_hits": 0,
+ "pen_worst_cm": 0.0,
+ "pen_where": [],
+ "jump_cuts": [],
+ "visibility": {
+  "S01 wide": {
+   "Pip head mesh": 1.0,
+   "Pip face": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.12,
+   "other~": 0.0,
+   "Pip front~": 0.78
+  },
+  "S02 full": {
+   "Pip head mesh": 0.78,
+   "Pip face": 0.78,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "other~": 0.0,
+   "Pip front~": 0.85
+  },
+  "S03 medium": {
+   "Pip head mesh": 0.85,
+   "Pip face": 0.78,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 0.62,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.5,
+   "other~": 0.0,
+   "limbs~": 0.38,
+   "Pip front~": 0.48
+  },
+  "S04 close": {
+   "Pip head mesh": 0.89,
+   "Pip face": 0.78,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.32,
+   "other~": 0.0,
+   "limbs~": 0.0,
+   "Pip front~": 0.81
+  },
+  "S05 medium": {
+   "Pip head mesh": 0.85,
+   "Pip face": 0.67,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.03,
+   "body~": 0.43,
+   "other~": 0.0,
+   "limbs~": 0.28,
+   "Pip front~": 0.72
+  },
+  "S06 medium": {
+   "Blaze head mesh": 0.67,
+   "Blaze face": 1.0,
+   "Blaze framed~": 0.0,
+   "Blaze safe~": 1.0,
+   "Blaze eyes~": 1.0,
+   "fg~": 0.1,
+   "fgb~": 0.17,
+   "body~": 0.45,
+   "other~": 0.0,
+   "limbs~": 0.18,
+   "Blaze front~": 0.64
+  },
+  "S07 full": {
+   "Blaze head mesh": 0.59,
+   "Pip head mesh~": 0.48,
+   "Blaze face": 0.78,
+   "Pip face~": 0.0,
+   "fg~": 0.0,
+   "fgb~": 0.02,
+   "Blaze front~": 0.48
+  },
+  "S08 medium": {
+   "Blaze head mesh": 0.78,
+   "Blaze face": 1.0,
+   "Blaze framed~": 1.0,
+   "Blaze safe~": 1.0,
+   "Blaze eyes~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.0,
+   "body~": 0.23,
+   "other~": 0.0,
+   "limbs~": 0.17,
+   "Blaze front~": 0.84
+  },
+  "S09 full": {
+   "Blaze head mesh": 0.78,
+   "Pip head mesh~": 0.44,
+   "Blaze face": 1.0,
+   "Pip face~": 0.0,
+   "fg~": 0.0,
+   "fgb~": 0.22,
+   "Blaze front~": 0.91
+  },
+  "S10 medium": {
+   "Blaze head mesh": 0.85,
+   "Blaze face": 1.0,
+   "Blaze framed~": 1.0,
+   "Blaze safe~": 1.0,
+   "Blaze eyes~": 0.67,
+   "fg~": 0.0,
+   "fgb~": 0.2,
+   "body~": 0.18,
+   "other~": 0.07,
+   "limbs~": 0.18,
+   "Blaze front~": 0.5
+  },
+  "S11 medium": {
+   "Blaze head mesh": 0.7,
+   "Pip head mesh~": 0.67,
+   "Blaze face": 0.89,
+   "Pip face~": 0.0,
+   "Blaze framed~": 1.0,
+   "fg~": 0.0,
+   "fgb~": 0.3,
+   "Blaze front~": 0.9
+  },
+  "S12 medium": {
+   "Pip head mesh": 0.89,
+   "Pip face": 0.89,
+   "Pip framed~": 1.0,
+   "Pip safe~": 1.0,
+   "Pip eyes~": 0.5,
+   "fg~": 0.0,
+   "fgb~": 0.27,
+   "body~": 0.3,
+   "other~": 0.13,
+   "limbs~": 0.18,
+   "Pip front~": 0.26
+  }
+ },
+ "frames": 374,
+ "build_s": 405.7,
+ "L1": {
+  "ok": false,
+  "checks": {
+   "move.gait.arm_swing": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.gait.zombie": {
+    "ok": true,
+    "value": 27.74,
+    "limit": 40.0,
+    "where": "Pip walk f5-29 R f17 raised"
+   },
+   "move.gait.stiff_arm": {
+    "ok": false,
+    "value": 12.0,
+    "limit": 9.0,
+    "where": "Pip walk f5-29 R held at 27 deg, f29"
+   },
+   "move.gait.arm_out": {
+    "ok": true,
+    "value": 11.78,
+    "limit": 22.0,
+    "where": "Blaze walk f186-294 L f205"
+   },
+   "move.gait.leg_spread": {
+    "ok": true,
+    "value": 47.45,
+    "limit": 58.0,
+    "where": "Blaze walk f186-294 f237"
+   },
+   "move.gait.leg_out": {
+    "ok": true,
+    "value": 4.06,
+    "limit": 14.0,
+    "where": "Pip walk f5-29 f8"
+   },
+   "move.gait.bob": {
+    "ok": true,
+    "value": 0.06,
+    "limit": 0.11,
+    "where": "Blaze walk f186-294"
+   },
+   "move.gait.shuffle": {
+    "ok": true,
+    "value": 0.75,
+    "limit": 0.85,
+    "where": "Blaze walk f186-294 (18 frames in place)"
+   },
+   "move.gait.cam_loom": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 1.0,
+    "where": ""
+   },
+   "move.crowd.overlap": {
+    "ok": false,
+    "value": 0.451,
+    "limit": 0.03,
+    "where": "Pip arm x Blaze torso f321"
+   },
+   "face.family": {
+    "ok": true,
+    "value": {
+     "Pip": "drawn",
+     "Blaze": "drawn",
+     "Extra 01": "drawn",
+     "Extra 02": "drawn",
+     "Extra 03": "drawn",
+     "Extra 04": "drawn",
+     "Extra 05": "drawn",
+     "Extra 06": "drawn"
+    },
+    "limit": "1 family per character"
+   },
+   "face.one_face": {
+    "ok": true,
+    "value": 0,
+    "limit": 0
+   },
+   "face.texture": {
+    "ok": true,
+    "value": "all loaded, on the head",
+    "limit": "image + on head"
+   },
+   "face.twins": {
+    "ok": true,
+    "value": "talk + blink twins for every face",
+    "limit": "_talk + _shut"
+   },
+   "face.twin_eyes": {
+    "ok": true,
+    "value": "every talk twin keeps its base eyes + brows",
+    "limit": "iou >= 0.9"
+   },
+   "face.twin_mouth": {
+    "ok": true,
+    "value": "every talk twin keeps its base mouth mood",
+    "limit": "frown stays a frown"
+   },
+   "face.one_decal": {
+    "ok": true,
+    "value": "one decal per character and emotion",
+    "limit": 1
+   },
+   "face.close_hold": {
+    "ok": true,
+    "value": 1.38,
+    "limit": 1.5
+   },
+   "face.emotions": {
+    "ok": true,
+    "value": "7 honored",
+    "limit": "written emotion shown"
+   },
+   "cam.faces": {
+    "ok": false,
+    "value": [
+     "S03 medium f55-76 Pip: face turned away",
+     "S06 medium f132-165 Blaze: head cropped",
+     "S07 full f166-198 Blaze: face on 0% of the frames, face lost 34 frames in a row, face turned away",
+     "S08 medium f199-232 Blaze: face on 35% of the frames, face lost 18 frames in a row"
+    ],
+    "limit": "face share >= 0.75, lost <= 10 frames, unread() clean"
+   },
+   "cam.geometry": {
+    "ok": false,
+    "value": [
+     "S07 full f188: lens against geometry",
+     "8 frames"
+    ],
+    "limit": "lens outside furniture / bodies / walls"
+   },
+   "cam.empty_frames": {
+    "ok": true,
+    "value": 0,
+    "limit": "ceiling <= 0.4, flat < 0.92, subject in frame"
+   },
+   "cam.tilt": {
+    "ok": true,
+    "value": [
+     0.0,
+     14.0,
+     40.2
+    ],
+    "limit": "roll 3.0, up 30.0, down 55.0 deg"
+   },
+   "cam.jump_cuts": {
+    "ok": false,
+    "value": [
+     "f199 S07 full -> S08 medium on Blaze: 28 deg, size x1.07"
+    ],
+    "limit": "same focus: >= 30 deg or >= 1.4x"
+   },
+   "cam.mode": {
+    "ok": true,
+    "value": "no camera mode set (default grammar)",
+    "limit": "-"
+   },
+   "acc.attach": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.attach_rot": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.5,
+    "where": ""
+   },
+   "acc.fit_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.02,
+    "where": ""
+   },
+   "acc.body_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.1,
+    "where": ""
+   },
+   "acc.hat_poke": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.005,
+    "where": ""
+   },
+   "acc.acc_clip": {
+    "ok": true,
+    "value": 0.0,
+    "limit": 0.0,
+    "where": ""
+   }
+  }
+ },
+ "gates": "PASS",
+ "render": {
+  "frames": 374,
+  "s": 2591.1,
+  "s_per_frame": 6.93
+ },
+ "video": "C:\\Users\\eunso\\Documents\\roblox_niche\\nocodehack-engine\\stories\\too_dim\\scenes\\s02\\draft.mp4"
+}

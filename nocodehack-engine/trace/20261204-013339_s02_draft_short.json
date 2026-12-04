@@ -1,0 +1,183 @@
+{
+ "title": "His Power Was Too Dim To Matter s02",
+ "fps": 24,
+ "auto_acting": true,
+ "set": {
+  "seed": 295171989,
+  "preset": "classroom2"
+ },
+ "seconds": 11.6,
+ "crowd": {
+  "n": 6,
+  "area": "back",
+  "act": "mixed"
+ },
+ "props": [
+  {
+   "name": "screen",
+   "kind": "screen:stories/too_dim/error.png",
+   "on": "teacher desk",
+   "at": [
+    0,
+    0
+   ],
+   "rot": 0
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.2,
+   "who": "Pip",
+   "walk": "teacher desk",
+   "speed": 6,
+   "narrate": "Pip's glow is so dim the ranking machine printed *ERROR*. He's basically a nightlight."
+  },
+  {
+   "t": 2.4,
+   "who": "Pip",
+   "look": "screen",
+   "face": "confused"
+  },
+  {
+   "t": 3.3,
+   "who": "Pip",
+   "face": "sad",
+   "pose": "slump"
+  },
+  {
+   "t": 4.2,
+   "who": "Pip",
+   "aura": {
+    "s": 1.0,
+    "color": "#8C9BB8"
+   }
+  },
+  {
+   "t": 5.6,
+   "who": "Blaze",
+   "power_up": 1.2,
+   "aura_color": "#FFD23F",
+   "face": "smug",
+   "narrate": "Blaze glows like a second sun. He calls Pip *Lamp* and unplugs him at lunch."
+  },
+  {
+   "t": 7.0,
+   "who": "Blaze",
+   "walk": "Pip",
+   "speed": 7
+  },
+  {
+   "t": 8.6,
+   "who": "Blaze",
+   "pose": "point_R",
+   "face": "laugh"
+  },
+  {
+   "t": 9.0,
+   "who": "Pip",
+   "pose": "cower",
+   "face": "worry"
+  },
+  {
+   "t": 9.6,
+   "who": "Blaze",
+   "pose": "gloat"
+  },
+  {
+   "t": 10.3,
+   "who": "Pip",
+   "face": "sad",
+   "pose": "slump",
+   "turn": 0
+  }
+ ],
+ "shots": [
+  {
+   "t": 0,
+   "kind": "full",
+   "on": [
+    "Pip"
+   ],
+   "track": true
+  },
+  {
+   "t": 2.3,
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ]
+  },
+  {
+   "t": 3.2,
+   "kind": "close",
+   "on": [
+    "Pip"
+   ]
+  },
+  {
+   "t": 5.5,
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": "low"
+  },
+  {
+   "t": 6.9,
+   "kind": "full",
+   "on": [
+    "Blaze",
+    "Pip"
+   ],
+   "track": true,
+   "keep_two": true
+  },
+  {
+   "t": 8.5,
+   "kind": "medium",
+   "on": [
+    "Blaze",
+    "Pip"
+   ]
+  },
+  {
+   "t": 10.2,
+   "kind": "close",
+   "on": [
+    "Pip"
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Pip",
+   "shirt": "#9BC4F0",
+   "pants": "#3A4A6B",
+   "hair": "#6B4A2E",
+   "hair_style": "lib:side_swept1",
+   "face": "smile",
+   "at": [
+    -5,
+    4
+   ],
+   "yaw": 40
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Blaze",
+   "shirt": "#D23B2E",
+   "pants": "#1B2A35",
+   "hair": "#E8A33D",
+   "hair_style": "lib:super_saiyan1",
+   "face": "smug",
+   "at": [
+    4.5,
+    6.5
+   ],
+   "yaw": -60
+  }
+ ]
+}

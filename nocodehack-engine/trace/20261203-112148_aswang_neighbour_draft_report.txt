@@ -1,0 +1,7 @@
+s01 REPORT PASS | hits 0 worst 0.0cm | slide 0.2cm | cuts OK | build 304.7s | render 134.7s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s01\draft.mp4
+     LOOK S07 back of a head; S09 back of a head
+s02 REPORT PASS | hits 0 worst 0.0cm | slide 0.2cm | cuts OK | build 108.5s | render 101.5s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s02\draft.mp4
+     LOOK S06 prop half hidden
+s03 REPORT PASS | hits 0 worst 0.0cm | slide 0.0cm | cuts OK | build 38.6s | render 73.1s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s03\draft.mp4
+s04 REPORT PASS | hits 0 worst 0.0cm | slide 1.5cm | cuts OK | build 139.0s | render 141.6s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s04\draft.mp4
+     LOOK S09 back of a head/subject hidden

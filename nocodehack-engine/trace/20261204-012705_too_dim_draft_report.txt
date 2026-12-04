@@ -1,0 +1,5 @@
+s01 REPORT skipped
+s02 REPORT skipped
+s03 REPORT PASS | hits 0 worst 0.0cm | slide 1.5cm | cuts OK | build 454.9s | render 235.3s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\too_dim\scenes\s03\draft.mp4
+     LOOK S04 head cropped; S05 head cropped; S06 face not shown; S07 head cropped; S13 back of a head/subject hidden; S16 face turned away
+s04 REPORT skipped

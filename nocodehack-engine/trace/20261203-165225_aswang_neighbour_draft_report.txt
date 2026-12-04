@@ -1,0 +1,5 @@
+s01 REPORT skipped
+s02 REPORT skipped
+s03 REPORT skipped
+s04 REPORT PASS | hits 0 worst 0.0cm | slide 1.5cm | cuts OK | build 89.5s | render 62.2s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s04\draft.mp4
+     LOOK S05 head cropped

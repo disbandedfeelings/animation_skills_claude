@@ -1,0 +1,231 @@
+{
+ "title": "The new neighbour s04",
+ "fps": 24,
+ "auto_acting": true,
+ "set": {
+  "seed": 1242554962,
+  "preset": "bedroom",
+  "time": "night",
+  "mood": "spooky"
+ },
+ "seconds": 10.0,
+ "establish": false,
+ "props": [
+  {
+   "name": "garlic",
+   "kind": "food-kit/onion",
+   "held_by": "Lola",
+   "hand": "R"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.2,
+   "who": "Rosa",
+   "fly": {
+    "to": [
+     [
+      3,
+      1
+     ]
+    ],
+    "height": 3,
+    "s": 1.2
+   }
+  },
+  {
+   "t": 0.3,
+   "who": "Migs",
+   "narrate": "I turned around... and our nice neighbour was *floating* next to my bed.",
+   "narrate_voice": "vo/audio/line_05.wav"
+  },
+  {
+   "t": 1.0,
+   "who": "Migs",
+   "turn": "Rosa",
+   "look": "Rosa",
+   "face": "worry"
+  },
+  {
+   "t": 2.4,
+   "who": "Rosa",
+   "face": "evil",
+   "look": "Migs"
+  },
+  {
+   "t": 3.2,
+   "who": "Migs",
+   "face": "scream",
+   "pose": "recoil"
+  },
+  {
+   "t": 4.5,
+   "who": "Rosa",
+   "face": "evil",
+   "freeze": {
+    "label": "SHE WAS AN ASWANG",
+    "dur": 1.0
+   }
+  },
+  {
+   "t": 5.2,
+   "who": "Lola",
+   "walk": [
+    [
+     -5,
+     2
+    ]
+   ],
+   "speed": 9
+  },
+  {
+   "t": 5.6,
+   "who": "Lola",
+   "narrate": "She was an *aswang*. Good thing Lola kept the *garlic*.",
+   "narrate_voice": "vo/audio/line_06.wav"
+  },
+  {
+   "t": 6.4,
+   "who": "Rosa",
+   "land": true,
+   "face": "scared",
+   "look": "Lola"
+  },
+  {
+   "t": 7.0,
+   "who": "Lola",
+   "throw": {
+    "prop": "garlic",
+    "to": "Rosa",
+    "catch": false,
+    "react": "fall"
+   },
+   "face": "angry"
+  },
+  {
+   "t": 8.6,
+   "who": "Migs",
+   "face": "joy",
+   "look": "Lola"
+  },
+  {
+   "t": 9.0,
+   "who": "Lola",
+   "face": "smug",
+   "pose": "gloat"
+  }
+ ],
+ "shots": [
+  {
+   "t": 0,
+   "kind": "medium",
+   "on": [
+    "Migs"
+   ]
+  },
+  {
+   "t": 0.9,
+   "kind": "full",
+   "on": [
+    "Rosa"
+   ]
+  },
+  {
+   "t": 2.3,
+   "kind": "full",
+   "on": [
+    "Rosa"
+   ],
+   "angle": "low"
+  },
+  {
+   "t": 3.1,
+   "kind": "close",
+   "on": [
+    "Migs"
+   ]
+  },
+  {
+   "t": 4.4,
+   "kind": "full",
+   "on": [
+    "Rosa"
+   ],
+   "angle": "low",
+   "hold": true
+  },
+  {
+   "t": 5.1,
+   "kind": "full",
+   "on": [
+    "Lola"
+   ],
+   "track": true
+  },
+  {
+   "t": 6.9,
+   "kind": "wide",
+   "on": [
+    "Lola",
+    "Rosa"
+   ],
+   "keep_two": true
+  },
+  {
+   "t": 8.5,
+   "kind": "full",
+   "on": [
+    "Lola",
+    "Migs"
+   ],
+   "hold": true
+  }
+ ],
+ "cast": [
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Migs",
+   "shirt": "#2F6FD6",
+   "pants": "#1B2A35",
+   "hair": "#3A2E28",
+   "hair_style": "short",
+   "face": "scared",
+   "at": [
+    1,
+    -4
+   ],
+   "yaw": 0
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Rosa",
+   "shirt": "#B3202A",
+   "pants": "#5A1A22",
+   "hair": "#4A2A24",
+   "hair_style": "long",
+   "face": "smile",
+   "at": [
+    4,
+    5
+   ],
+   "yaw": -15
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Lola",
+   "shirt": "#8E3B7A",
+   "pants": "#4A3A5A",
+   "hair": "#D9D9D9",
+   "hair_style": "bun",
+   "face": "angry",
+   "at": [
+    -11,
+    4
+   ],
+   "yaw": 90
+  }
+ ]
+}

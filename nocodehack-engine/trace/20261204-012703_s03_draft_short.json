@@ -1,0 +1,366 @@
+{
+ "title": "His Power Was Too Dim To Matter s03",
+ "fps": 24,
+ "auto_acting": true,
+ "set": {
+  "seed": 295171989,
+  "preset": "park",
+  "time": "night",
+  "mood": "night"
+ },
+ "seconds": 20.6,
+ "creatures": [
+  {
+   "name": "Shadow",
+   "kind": "ghost",
+   "color": "#E6E0FF",
+   "scale": 2.5,
+   "at": [
+    0,
+    18
+   ],
+   "path": [
+    {
+     "t": 0,
+     "at": [
+      0,
+      40
+     ],
+     "z": 10
+    },
+    {
+     "t": 3.0,
+     "at": [
+      0,
+      18
+     ],
+     "z": 3
+    },
+    {
+     "t": 8.2,
+     "at": [
+      -8,
+      12
+     ],
+     "z": 4
+    },
+    {
+     "t": 11.4,
+     "at": [
+      5,
+      4
+     ],
+     "z": 2
+    },
+    {
+     "t": 13.8,
+     "at": [
+      2,
+      10
+     ],
+     "z": 4
+    }
+   ],
+   "hover": [
+    13.8,
+    20.6
+   ],
+   "attack": [
+    8.8,
+    11.9
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "t": 0.2,
+   "who": "Pip",
+   "face": "o",
+   "narrate": "Then, at noon, the sun clicks off like a switch. And something in the dark starts *moving*."
+  },
+  {
+   "t": 1.0,
+   "who": "Pip",
+   "pose": "look_up"
+  },
+  {
+   "t": 2.8,
+   "who": "Pip",
+   "look": "Shadow",
+   "face": "scared"
+  },
+  {
+   "t": 3.2,
+   "who": "Ember",
+   "look": "Shadow",
+   "pose": "shock",
+   "face": "scream"
+  },
+  {
+   "t": 4.0,
+   "who": "Gum",
+   "pose": "cower",
+   "face": "scared"
+  },
+  {
+   "t": 4.8,
+   "who": "Blaze",
+   "look": "Shadow",
+   "face": "angry"
+  },
+  {
+   "t": 7.0,
+   "who": "Ace",
+   "power_up": 0.8,
+   "aura_color": "#FFD23F",
+   "face": "angry",
+   "narrate": "Gold kids fly at it. It drinks their glow. Blaze shines brighter. It finds him *first*."
+  },
+  {
+   "t": 7.9,
+   "who": "Ace",
+   "fly": {
+    "to": [
+     [
+      -8,
+      6
+     ]
+    ],
+    "height": 5,
+    "s": 0.6
+   }
+  },
+  {
+   "t": 8.7,
+   "who": "Ace",
+   "land": true,
+   "face": "scared"
+  },
+  {
+   "t": 9.3,
+   "who": "Ace",
+   "fall": "back",
+   "face": "cry"
+  },
+  {
+   "t": 10.0,
+   "who": "Blaze",
+   "power_up": 1.4,
+   "aura_color": "#FFD23F",
+   "face": "scream"
+  },
+  {
+   "t": 12.1,
+   "who": "Blaze",
+   "fall": "back",
+   "face": "scream"
+  },
+  {
+   "t": 13.3,
+   "who": "Pip",
+   "aura": {
+    "s": 7.0,
+    "color": "#4E6290"
+   },
+   "face": "worry",
+   "narrate": "But it can't see *dim*. Pip walks the whole school out, one tiny glow, right under its nose."
+  },
+  {
+   "t": 13.8,
+   "who": "Pip",
+   "walk": [
+    [
+     -6,
+     -10
+    ],
+    [
+     -16,
+     -10
+    ]
+   ],
+   "speed": 6
+  },
+  {
+   "t": 14.4,
+   "who": "Ember",
+   "walk": [
+    [
+     -16,
+     -4
+    ]
+   ],
+   "speed": 6
+  },
+  {
+   "t": 16.5,
+   "who": "Pip",
+   "look": "Shadow",
+   "face": "scared"
+  },
+  {
+   "t": 18.5,
+   "who": "Pip",
+   "face": "smile"
+  }
+ ],
+ "shots": [
+  {
+   "t": 0,
+   "kind": "full",
+   "on": [
+    "Pip"
+   ]
+  },
+  {
+   "t": 2.6,
+   "kind": "wide",
+   "on": [
+    "Shadow"
+   ],
+   "angle": "low"
+  },
+  {
+   "t": 4.7,
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ]
+  },
+  {
+   "t": 6.9,
+   "kind": "full",
+   "on": [
+    "Ace"
+   ],
+   "hold": true
+  },
+  {
+   "t": 9.9,
+   "kind": "medium",
+   "on": [
+    "Blaze"
+   ],
+   "angle": "low"
+  },
+  {
+   "t": 11.4,
+   "kind": "wide",
+   "on": [
+    "Blaze",
+    "Shadow"
+   ],
+   "keep_two": true
+  },
+  {
+   "t": 13.2,
+   "kind": "full",
+   "on": [
+    "Pip"
+   ],
+   "track": true
+  },
+  {
+   "t": 15.4,
+   "kind": "wide",
+   "on": [
+    "Pip",
+    "Ember",
+    "Gum"
+   ],
+   "keep_two": true
+  },
+  {
+   "t": 17.4,
+   "kind": "medium",
+   "on": [
+    "Pip"
+   ],
+   "track": true
+  },
+  {
+   "t": 19.0,
+   "kind": "close",
+   "on": [
+    "Pip"
+   ],
+   "track": true
+  }
+ ],
+ "cast": [
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Pip",
+   "shirt": "#9BC4F0",
+   "pants": "#3A4A6B",
+   "hair": "#6B4A2E",
+   "hair_style": "lib:side_swept1",
+   "face": "smile",
+   "at": [
+    0,
+    -8
+   ],
+   "yaw": 0
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Blaze",
+   "shirt": "#D23B2E",
+   "pants": "#1B2A35",
+   "hair": "#E8A33D",
+   "hair_style": "lib:super_saiyan1",
+   "face": "smug",
+   "at": [
+    6,
+    -2
+   ],
+   "yaw": 20
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Ace",
+   "shirt": "#F2F2F2",
+   "pants": "#2B3F6B",
+   "hair": "#5A3A22",
+   "hair_style": "short",
+   "face": "grin",
+   "at": [
+    -10,
+    2
+   ],
+   "yaw": 10
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Ember",
+   "shirt": "#8E3FB5",
+   "pants": "#1B2A35",
+   "hair": "#7A1212",
+   "hair_style": "ponytail",
+   "face": "smile",
+   "at": [
+    -4,
+    4
+   ],
+   "yaw": -10
+  },
+  {
+   "face_family": "drawn",
+   "face_map": {},
+   "name": "Gum",
+   "shirt": "#E86FA8",
+   "pants": "#2B3F6B",
+   "hair": "#F0D6A8",
+   "hair_style": "bun",
+   "face": "joy",
+   "at": [
+    10,
+    4
+   ],
+   "yaw": -20
+  }
+ ]
+}

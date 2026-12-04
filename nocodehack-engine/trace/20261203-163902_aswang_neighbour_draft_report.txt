@@ -1,0 +1,7 @@
+s01 REPORT PASS | hits 0 worst 0.0cm | slide 0.2cm | cuts OK | build 298.7s | render 78.6s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s01\draft.mp4
+     LOOK S07 back of a head; S08 back of a head; S09 face turned away/back of a head/subject hidden; S11 head cropped
+s02 REPORT PASS | hits 0 worst 0.0cm | slide 0.2cm | cuts OK | build 100.7s | render 80.4s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s02\draft.mp4
+     LOOK S06 prop half hidden
+s03 REPORT PASS | hits 0 worst 0.0cm | slide 0.0cm | cuts OK | build 34.4s | render 43.0s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s03\draft.mp4
+s04 REPORT PASS | hits 0 worst 0.0cm | slide 1.5cm | cuts OK | build 167.9s | render 63.5s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s04\draft.mp4
+     LOOK S03 head cropped/face leaves the frame or sits in the caption zone; S05 head cropped

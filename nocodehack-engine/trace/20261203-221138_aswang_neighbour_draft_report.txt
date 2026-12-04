@@ -1,5 +1,0 @@
-s01 REPORT PASS | hits 0 worst 0.0cm | slide 0.3cm | cuts OK | build 148.0s | render 67.4s | C:\Users\eunso\Documents\roblox_niche\nocodehack-engine\stories\aswang_neighbour\scenes\s01\draft.mp4
-     LOOK S05 back of a head; S06 back of a head; S08 face turned away/eyes hidden/arm across the frame
-s02 REPORT skipped
-s03 REPORT skipped
-s04 REPORT skipped

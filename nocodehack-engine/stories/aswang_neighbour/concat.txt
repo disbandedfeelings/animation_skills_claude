@@ -1,4 +1,0 @@
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/aswang_neighbour/scenes/s01/draft.mp4'
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/aswang_neighbour/scenes/s02/draft.mp4'
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/aswang_neighbour/scenes/s03/draft.mp4'
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/aswang_neighbour/scenes/s04/draft.mp4'

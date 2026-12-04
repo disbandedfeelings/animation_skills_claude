@@ -25,3 +25,10 @@ nocodehack-engine/stories/*/scenes/*/out/
 !skills/**/*.jpg
 !skills/**/*.jpeg
 !skills/**/*.mov
+
+# Local-only project dirs (not part of this repo)
+nocodehack-engine/
+reels/
+ideas/
+map_idea.png
+.devin/

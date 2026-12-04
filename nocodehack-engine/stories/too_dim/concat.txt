@@ -1,4 +1,0 @@
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/too_dim/scenes/s01/preview.mp4'
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/too_dim/scenes/s02/preview.mp4'
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/too_dim/scenes/s03/preview.mp4'
-file 'C:/Users/eunso/Documents/roblox_niche/nocodehack-engine/stories/too_dim/scenes/s04/preview.mp4'

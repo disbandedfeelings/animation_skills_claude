@@ -82,6 +82,28 @@ User rules that apply:
     - Fix anything it finds, then run a deep Opus audit.
 11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
 
+## Starter templates (added by disbandedfeelings)
+Two complete, rendered shorts ship next to the bridge. Copy one to `src/videos/<name>/` instead of the bridge when it fits better. Both include captions, labels and the blank-frame fix, and both were rendered at 2K.
+- **`templates/pinatubo/`**: *The Volcano That Cooled the World* (67 s, 19 shots).
+  - New sets: a village with bahay kubo huts, rice paddies and palms; a lathe-built volcano whose summit collapses; an ash column, steam, typhoon rain and falling ash.
+  - Space and science sets: a globe with a spreading haze shader and stars, the stratosphere (haze above, rain below), a beach with an umbrella, an office with an animated chart, and a crater lake with kayaks.
+  - `lights.ts` adds `storm` and `space`; `toon.ts` adds the `salakot` and `hardhat` hats.
+  - `castcore.ts` is the reusable part of the bridge cast (pool, lit billboards, blinks, contact shadows).
+  - `pincast.ts` has painted effect cards: puffs, rain streaks, ash, a plane, a measuring arrow.
+  - `Pinatubo.tsx` holds the overlay with captions, labels, a thermometer and sunlight arrows.
+- **`templates/promo/`**: a 54 s promo for a GitHub repo.
+  - A studio with a creator and a laptop whose screen animates by scene: code, a typed prompt, script, facts, voice, timeline, render bar.
+  - A recipe card that checks off its steps, a gallery hallway of framed renders (put images in `public/promo/`), and a repo board whose Star, Follow and Subscribe buttons light up on their words, with stars raining.
+  - Shots switch by `scene` name, not by id, so the village shots can be reused in any order.
+- **`templates/project/`**: `index.ts`, `Root.tsx`, `tsconfig.json` and the package versions these were built with.
+- **`templates/scripts/stills.mjs` + `sheet.sh`**: render stills (`COMP=PromoShort node scripts/stills.mjs out/x_ 100,400 0.5`) and tile them 4×2 for a quick look.
+- **Sound:** `sound/` in each template holds `script.json`, `captions.json`, `cues.py` and `music.py`. These feed the synthesized mixer from the `reel-series` skill. The mix rule is music +3 dB, SFX −6 dB.
+- **Framing lessons:**
+  - A 9:16 frame is narrow: a 200 m globe needs the lens about 560-600 m away at fov 36, and a 0.5 m laptop screen about 1.8 m away.
+  - Set fog per set: the day preset's 300 m far plane hides a volcano 1.5 km away.
+  - Crater walls seen from inside need `side: DoubleSide`.
+  - Keep the lens blur off for screen close-ups, or the text won't read.
+
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
 Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
 story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
@@ -156,7 +178,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - 2K renders run ~4 fps (≈10 min for 67 s). Stills at 0.5 take 3-8 s each after a ~40 s bundle.
 - Film grain at 2.5 % made the 2K file 910 MB instead of ~250 MB and will turn to mush on YouTube; the reference has none. Keep it off.
 
-- **Blank frames with the EffectComposer (Remotion 4.0.5xx + R3F 9 + postprocessing 6.39):** Remotion advances the canvas once per frame, before the composer has mounted its passes, so stills and renders come out black. Inside the ThreeCanvas, render once more after mount: `const advance = useThree(s => s.advance); useEffect(() => { const h = delayRender(); requestAnimationFrame(() => { advance(performance.now()); requestAnimationFrame(() => continueRender(h)); }); }, [frame])`. See the Pinatubo short (D:\cartoon-shorts\srcideos\pinatubo\Pinatubo.tsx `Again`).
+- **Blank frames with the EffectComposer (Remotion 4.0.5xx + R3F 9 + postprocessing 6.39):** Remotion advances the canvas once per frame, before the composer has mounted its passes, so stills and renders come out black. Inside the ThreeCanvas, render once more after mount: `const advance = useThree(s => s.advance); useEffect(() => { const h = delayRender(); requestAnimationFrame(() => { advance(performance.now()); requestAnimationFrame(() => continueRender(h)); }); }, [frame])`. See `templates/pinatubo/Pinatubo.tsx`, component `Again`.
 - `Batch.add()` in build.ts keeps only position/normal/uv: a vertexColors material on a batched mesh renders black.
 
 ## Readability traps the verifier caught (check every new prop/shot for these)

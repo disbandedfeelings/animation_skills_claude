@@ -26,6 +26,9 @@ nocodehack-engine/stories/*/scenes/*/out/
 !skills/**/*.jpeg
 !skills/**/*.mov
 
+# README sample images
+!docs/*.jpg
+
 # Local-only project dirs (not part of this repo)
 nocodehack-engine/
 reels/

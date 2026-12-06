@@ -55,3 +55,27 @@ A reel is one folder:
 - Captions: Poppins Bold, white with a dark outline, 1 to 2 words, lowercase, no punctuation (`capText()` in `main.js` does it; digits and `%` stay). No em dashes anywhere on screen.
 - Bright saturated palette, ink outlines (`#221c22`), soft contact shadows, slow push-ins with handheld drift, whip transitions with motion blur. An impact is a burst, a shake and a flash.
 - SFX sit under the voice (gain about 0.38). The music is a quiet plucked underscore, ducked under the voice, never a loud loop at the start.
+
+## Extended rig and props (added by disbandedfeelings)
+`web/chars.js` takes these extra `drawStick()` options. Everything is backward compatible: the pirate example renders unchanged.
+- `hat`: `fedora` (`press: false` hides the PRESS card), `visor`, `cap`, `helmet`, `salakot`, `none`.
+- `hair: 0..1`: long hair behind the body, with bangs.
+- `dress: 1`: a floating gown in place of legs.
+- `beard: true`: a long white beard and moustache.
+- `glasses: true`: sunglasses.
+- `veil: true`: a bridal veil.
+- `bow: true`: a bow tie. Use it on horse heads.
+- `horse: true`, with `horseCol` and `goldSpines`: a horse head with a spiny mane and its own eyes and mouth.
+- `legLen: k`: longer legs. The body is lifted so the feet stay on the ground.
+- `legPts: { L, R }`: free hip/knee/foot points in body units (for example, knees above the head).
+- `part: 'upper' | 'lower'`: the body split at the waist with a mist edge. The `'upper'` half flies; the `'lower'` half is just legs.
+
+Two prop libraries are loaded after `env.js`:
+- `env2.js`: night sky, moon, street with lamps and signs, the balete tree with eyes in its hollows, a taxi with a driver, a newsroom, a typewriter, a newspaper, bubbles, a filing cabinet, a folder, a light bulb, a moth, a candle, books and question marks.
+- `env3.js`: hills, palms, bushes, a bahay kubo on stilts, a night sea, rain, a rainbow, ground and paths. Also a sea serpent with an opening jaw, a moon with a face, a gong, music notes, bat wings, an anthill with a door, a salt shaker, garlic, sprinkles, a sunrise, a healer's basin and a food plate.
+
+## Series and Windows notes (added by disbandedfeelings)
+- **Windows / Git Bash:** `make.sh` finds `.venv/Scripts/python.exe` and writes `seg/list.txt` with relative paths. Before this, the join step failed because Windows ffmpeg cannot open `/c/...` paths.
+- **Pronunciation:** Kokoro reads place names and non-English words as English. Check the phonemes first with `k.tokenizer.phonemize(text, "en-us")`. Write a respelling in `script.json` (`Balete` → `Belettay`, `tikbalang` → `tick ba-lahng`) and map it back in `captions.json` (`{"Belettay": "Balete"}`).
+- **Possessives:** captions drop apostrophes, so `fox's` would show as `foxs`. Map those in `captions.json` (`{"fox's": "fox"}`).
+- **Several reels in a row:** see the `reel-series` skill, which has a shared shot header, a sound splicer, a contact-sheet helper and a one-call build.

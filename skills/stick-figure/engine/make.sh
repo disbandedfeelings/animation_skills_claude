@@ -14,6 +14,8 @@ DIR="$(cd "${1:?usage: make.sh <reel-folder> [kokoro|elevenlabs|file]}" && pwd)"
 VOICE="${2:-keep}"
 WORKERS="${WORKERS:-4}"
 PY="$KIT/.venv/bin/python"
+# Windows venvs keep python in Scripts/ (Git Bash)
+[ -x "$PY" ] || [ ! -x "$KIT/.venv/Scripts/python.exe" ] || PY="$KIT/.venv/Scripts/python.exe"
 [ -x "$PY" ] || { echo "the voice tools aren't set up: run  bash $KIT/setup.sh --voice"; exit 1; }
 export NODE_PATH="$KIT/node_modules"
 NAME="$(basename "$DIR")"
@@ -47,7 +49,8 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
   done
   for p in "${pids[@]}"; do wait "$p"; done
   [ "$(ls seg/shot_??.mp4 | wc -l)" -eq "$N" ] || { echo "a shot failed to render, see $DIR/seg/log*.txt"; exit 1; }
-  for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt
+  # paths relative to the list file: $PWD is /c/... under Git Bash, which Windows ffmpeg cannot open
+  (cd seg && for f in shot_??.mp4; do echo "file '$f'"; done > list.txt)
   ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
 fi
 

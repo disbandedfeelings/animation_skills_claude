@@ -1,20 +1,23 @@
-# animation_skills_claude
+# roblox_niche — agent skills for animated video & Roblox
 
 A collection of **agent skills** for Claude-compatible coding agents — packaged workflows that turn a one-line request into a finished 3D asset, Roblox game system, or animated short-form video. Each skill is a folder containing a `SKILL.md` playbook plus scripts, references, and assets the agent uses to do real work instead of guessing.
 
-Everything here was built and battle-tested on a Windows machine driving Blender 5.3, Roblox Studio, and a Remotion/Blender rendering pipeline.
+Everything here was built and battle-tested on a Windows machine driving Blender 5.3, Roblox Studio, and a three.js/HyperFrames rendering pipeline (`kit/`).
 
 ---
 
 ## What's inside
 
 ```
-skills/
-├── blender-*/          27 Blender skills (see below)
-├── roblox-*/           14 Roblox game-dev skills
-├── <reel skills>/      14 motion-graphics skills for animated shorts
-├── browser-automation, game-development, skill-creator
-└── synced/             synced plugin skills (docx, xlsx, pdf, browser tools)
+repo/
+├── kit/                shared render runtime (anim.py, fonts, setup.sh) — run once
+├── skills/
+│   ├── blender-*/      27 Blender skills (see below)
+│   ├── roblox-*/       14 Roblox game-dev skills
+│   ├── <reel skills>/  20 motion-graphics skills for animated shorts
+│   ├── browser-automation, game-development, skill-creator
+│   └── synced/         synced plugin skills (docx, xlsx, pdf, browser tools)
+└── nocodehack-engine/, reels/, ideas/   local-only (gitignored)
 ```
 
 ## The Blender suite (`blender-*`)

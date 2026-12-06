@@ -187,13 +187,13 @@ const petals = new THREE.InstancedMesh(petalGeo, new THREE.MeshBasicMaterial({ c
 petals.instanceMatrix.setUsage(THREE.DynamicDrawUsage); petals.count = 0; scene.add(petals);
 const petalData = [];
 const dummy = new THREE.Object3D();
-let petalAt = -1;
+let petalFired = false;
 const PETAL_COLS = [0xffb3c8, 0xffd166, 0xc9b6ff, 0xffffff];
 function petalBurst() {
   petalData.length = 0;
   for (let i = 0; i < PETAL_N; i++) {
     const a = rnd() * Math.PI * 2;
-    petalData.push({ x: 1.2, y: -0.6, vx: Math.cos(a) * (1 + rnd() * 3), vy: 2 + rnd() * 4, vz: 0, rot: rnd() * 8, vr: (rnd() - 0.5) * 8, life: 1.6 + rnd() });
+    petalData.push({ x0: 1.2, y0: -0.6, vx: Math.cos(a) * (1 + rnd() * 3), vy: 2 + rnd() * 4, rot: rnd() * 8, vr: (rnd() - 0.5) * 8, life: 1.6 + rnd() });
   }
   petals.count = PETAL_N;
   const cols = [new THREE.Color(PETAL_COLS[0]), new THREE.Color(PETAL_COLS[1]), new THREE.Color(PETAL_COLS[2]), new THREE.Color(PETAL_COLS[3])];
@@ -203,6 +203,7 @@ function petalBurst() {
 
 // ------------------------------------------------------------ story timeline
 const T_SEED_FALL = 0.9, T_SEED_LAND = 1.7, T_SPROUT = 2.2, T_TREE = 3.4, T_BLOOM = 4.4;
+const PETAL_T = T_BLOOM;
 
 // ------------------------------------------------------------ captions
 const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2');
@@ -272,24 +273,25 @@ function renderAt(t) {
     treeG.rotation.z = Math.sin(t * 0.9) * 0.015 * smooth(T_TREE, T_TREE + 1, t);
   }
 
-  // petal burst at bloom
-  if (t >= T_BLOOM && petalAt < 0) { petalBurst(); petalAt = T_BLOOM; }
-  if (petalAt >= 0) {
+  // petal burst at bloom — analytic ballistics, deterministic on seek
+  if (t >= PETAL_T && !petalFired) { petalBurst(); petalFired = true; }
+  if (petalFired) {
+    const tau = t - PETAL_T;
     let alive = 0;
-    for (const p of petalData) {
-      p.life -= 1 / 30; p.vy -= 3.5 / 30;
-      p.x += p.vx / 30; p.y += p.vy / 30;
-      p.vx *= 0.995;
-      if (p.life <= 0 || p.y < -4.5) continue;
+    for (let i = 0; i < petalData.length; i++) {
+      const p = petalData[i];
+      if (tau > p.life) continue;
+      const y = p.y0 + p.vy * tau - 1.75 * tau * tau;
+      if (y < -4.5) continue;
       alive++;
-      dummy.position.set(p.x, p.y, -0.2);
+      dummy.position.set(p.x0 + p.vx * tau * (1 - tau * 0.05), y, -0.2);
       dummy.rotation.set(0, 0, p.rot + t * p.vr);
-      dummy.scale.setScalar(clamp(p.life, 0, 1));
-      dummy.updateMatrix(); petals.setMatrixAt(petalData.indexOf(p), dummy.matrix);
+      dummy.scale.setScalar(clamp(p.life - tau, 0, 1));
+      dummy.updateMatrix(); petals.setMatrixAt(i, dummy.matrix);
     }
     petals.count = alive;
     petals.instanceMatrix.needsUpdate = true;
-  }
+  } else petals.count = 0;
 
   // camera: slow push-in + parallax drift
   const push = smooth(0, DUR, t) * 1.1;

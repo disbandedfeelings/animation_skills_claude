@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#12081f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#12081f;font-family:'Inter',sans-serif}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#score{position:absolute;left:540px;top:200px;transform:translateX(-50%);font:700 110px/1 'Inter',sans-serif;color:#ffd24a;
+  text-shadow:0 0 30px rgba(255,120,60,.6),0 6px 0 rgba(80,20,0,.4);opacity:0;white-space:nowrap}
+#score small{font-size:52px;color:#ff9a5c}
+#pops{position:absolute;inset:0;pointer-events:none}
+.pop{position:absolute;font:700 54px/1 'Inter',sans-serif;color:#7ef0c1;text-shadow:0 3px 0 rgba(0,40,25,.5);
+  transform:translate(-50%,-50%);opacity:0;white-space:nowrap}
+#banner{position:absolute;left:540px;top:700px;transform:translate(-50%,-50%) scale(.5);opacity:0;
+  font:700 130px/1 'Inter',sans-serif;color:#fff;-webkit-text-stroke:6px #ff3d7f;
+  text-shadow:0 10px 0 rgba(120,0,60,.35),0 0 60px rgba(255,60,140,.5);white-space:nowrap}
+.cap{position:absolute;left:540px;top:1450px;transform:translate(-50%,-50%);white-space:nowrap;font:700 60px/1.1 'Inter',sans-serif;color:#fff;
+  text-shadow:0 4px 0 rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.4);letter-spacing:-.01em;opacity:0;text-align:center}
+#cap2{font-size:88px;top:1390px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="score">0</div>
+<div id="pops"></div>
+<div id="banner"></div>
+<div class="cap" id="cap1"></div>
+<div class="cap" id="cap2"></div>
+<script type="module">
+import * as THREE from "three";
+
+const W = 1080, H = 1920, DUR = 6.0;
+const SPEC = __SPEC__;
+
+// ------------------------------------------------------------ helpers
+let seed = 31;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const easeOutBack = (x) => { x = clamp(x, 0, 1); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+// ------------------------------------------------------------ renderer / scene
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x12081f);
+scene.fog = new THREE.Fog(0x12081f, 25, 70);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
+
+scene.add(new THREE.AmbientLight(0x504070, 0.9));
+const key = new THREE.PointLight(0xffd9a0, 60, 60); key.position.set(0, 8, 6); scene.add(key);
+const neon1 = new THREE.PointLight(0xff3d7f, 40, 50); neon1.position.set(-7, 3, 4); scene.add(neon1);
+const neon2 = new THREE.PointLight(0x35e0ff, 40, 50); neon2.position.set(7, 3, 4); scene.add(neon2);
+
+// ------------------------------------------------------------ neon grid floor
+function gridTexture() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#1a0f2e'; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#ff3d7f'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, 128); g.lineTo(256, 128); g.moveTo(128, 0); g.lineTo(128, 256); g.stroke();
+  g.strokeStyle = 'rgba(53,224,255,.5)'; g.lineWidth = 1.5;
+  g.strokeRect(0, 0, 256, 256);
+  const tx = new THREE.CanvasTexture(cv);
+  tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(8, 8);
+  return tx;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 60), new THREE.MeshBasicMaterial({ map: gridTexture() }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -3.4; scene.add(floor);
+// horizon glow
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(90, 20), new THREE.MeshBasicMaterial({ color: 0x2a1650, transparent: true, opacity: 0.85 }));
+glow.position.set(0, 4, -18); scene.add(glow);
+
+// ------------------------------------------------------------ pedestal + button
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.1, 0.9, 32), new THREE.MeshLambertMaterial({ color: 0x2c2140 }));
+ped.position.y = -2.95; ped.receiveShadow = true; scene.add(ped);
+const pedRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.09, 10, 48), new THREE.MeshBasicMaterial({ color: 0x35e0ff }));
+pedRing.rotation.x = Math.PI / 2; pedRing.position.y = -2.5; scene.add(pedRing);
+
+const buttonG = new THREE.Group(); buttonG.position.y = -2.0; scene.add(buttonG);
+const btnMat = new THREE.MeshLambertMaterial({ color: 0xff3d5e, emissive: 0x8a1030 });
+const btnBase = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.1, 0.7, 40), new THREE.MeshLambertMaterial({ color: 0x3a2d55 }));
+btnBase.position.y = 0.2; btnBase.receiveShadow = true; buttonG.add(btnBase);
+const btnTop = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, 0.55, 40), btnMat);
+btnTop.position.y = 0.75; btnTop.castShadow = true; buttonG.add(btnTop);
+// TAP label: canvas texture
+{
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.font = '900 150px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 12; g.fillText('TAP!', 256, 130);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: tx, transparent: true }));
+  label.rotation.x = -Math.PI / 2; label.position.y = 1.05; buttonG.add(label);
+}
+
+// ------------------------------------------------------------ tap schedule
+// accelerating taps: interval shrinks from 0.42 s to 0.12 s
+const TAP_START = 0.7, TAP_END = 5.7;
+function tapTimes() {
+  const ts = [];
+  // ease-in schedule: t_i = TAP_START + (TAP_END-TAP_START) * (i/N)^1.7  => denser later
+  const N = 34;
+  for (let i = 0; i < N; i++) ts.push(TAP_START + (TAP_END - TAP_START) * Math.pow(i / (N - 1), 1.7));
+  return ts;
+}
+const TAPS = tapTimes();
+const pointsFor = (i) => Math.round(10 * Math.pow(1.32, i));
+function scoreAt(t) {
+  let s = 0;
+  for (let i = 0; i < TAPS.length; i++) if (t >= TAPS[i]) s += pointsFor(i);
+  return s;
+}
+function lastTap(t) { let lt = -9; for (const tt of TAPS) if (tt <= t) lt = tt; return lt; }
+
+// ------------------------------------------------------------ DOM pools
+const popsEl = document.getElementById('pops');
+const POP_N = 40;
+const pops = [];
+for (let i = 0; i < POP_N; i++) {
+  const d = document.createElement('div');
+  d.className = 'pop'; popsEl.appendChild(d);
+  pops.push({ el: d, t0: -9, val: 0, x: 0, y: 0 });
+}
+let popIdx = 0;
+function spawnPop(t, val, x, y) {
+  const p = pops[popIdx++ % POP_N];
+  p.t0 = t; p.val = val; p.x = x; p.y = y;
+  p.el.textContent = '+' + val.toLocaleString('en-US');
+}
+const scoreEl = document.getElementById('score');
+const bannerEl = document.getElementById('banner');
+const BANNERS = [[100, 'x10!'], [1000, 'x100!'], [5000, 'MAX!']];
+
+// ------------------------------------------------------------ confetti
+const CONF = [0xff3d7f, 0x35e0ff, 0xffd24a, 0x7ef0c1, 0xb388eb];
+const confetti = [];
+{
+  const cg = new THREE.PlaneGeometry(0.14, 0.09);
+  for (let i = 0; i < 80; i++) {
+    const m = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: CONF[i % CONF.length], side: THREE.DoubleSide }));
+    m.visible = false; scene.add(m);
+    confetti.push({ m, vx: 0, vy: 0, vz: 0, rx: 0, ry: 0, life: 0 });
+  }
+}
+let confettiAt = -1;
+function burst(x, y, z) {
+  confettiAt = 0;
+  for (const c of confetti) {
+    const a = rnd() * Math.PI * 2, sp = 2 + rnd() * 4;
+    c.m.position.set(x + (rnd() - 0.5) * 2, y, z + (rnd() - 0.5) * 2);
+    c.vx = Math.cos(a) * sp; c.vy = 3 + rnd() * 5; c.vz = Math.sin(a) * sp * 0.7;
+    c.rx = rnd() * 8; c.ry = rnd() * 8; c.life = 1.4 + rnd();
+    c.m.visible = true;
+  }
+}
+
+// ------------------------------------------------------------ DOM misc
+const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2');
+cap1.textContent = SPEC.lines[0] || ''; cap2.textContent = SPEC.lines[1] || '';
+cap1.style.display = SPEC.lines[0] ? '' : 'none';
+cap2.style.display = SPEC.lines[1] ? '' : 'none';
+
+// ------------------------------------------------------------ camera
+const camP = new THREE.Vector3(0, 1.2, 0);
+const camT = new THREE.Vector3(0, 4.6, 13.5);
+
+function renderAt(t) {
+  const score = scoreAt(t);
+  const maxed = score >= 5000;
+  const lt = lastTap(t);
+  const sinceTap = t - lt;
+
+  // button squash on each tap + idle breathe
+  const sq = Math.exp(-Math.pow(sinceTap * 9, 2)) * 0.28;
+  const breathe = 1 + 0.02 * Math.sin(t * 3);
+  btnTop.scale.set(1 + sq * 0.7, 1 - sq, 1 + sq * 0.7);
+  btnTop.position.y = 0.75 - sq * 0.25;
+  buttonG.scale.setScalar(breathe * (1 + (maxed ? 0.06 * Math.sin(t * 8) : 0)));
+  // rainbow hue at MAX
+  if (maxed) {
+    const hue = (t * 0.8) % 1;
+    btnMat.color.setHSL(hue, 0.85, 0.55);
+    btnMat.emissive.setHSL(hue, 0.9, 0.25);
+    neon1.color.setHSL((hue + 0.5) % 1, 0.9, 0.6);
+    neon2.color.setHSL((hue + 0.8) % 1, 0.9, 0.6);
+  } else {
+    btnMat.color.setHex(0xff3d5e); btnMat.emissive.setHex(0x8a1030);
+    neon1.color.setHex(0xff3d7f); neon2.color.setHex(0x35e0ff);
+  }
+  pedRing.material.color.copy(maxed ? new THREE.Color().setHSL((t * 0.8) % 1, 0.9, 0.6) : new THREE.Color(0x35e0ff));
+
+  // spawn popups for taps in the last ~0.9 s (deterministic by schedule)
+  for (let i = 0; i < TAPS.length; i++) {
+    const age = t - TAPS[i];
+    if (age < 0 || age > 0.9) continue;
+    // find or reuse popup slot deterministically: slot = tap index mod POP_N
+    const p = pops[i % POP_N];
+    if (p.t0 !== TAPS[i]) { p.t0 = TAPS[i]; p.val = pointsFor(i); }
+    p.el.textContent = '+' + p.val.toLocaleString('en-US');
+    const px = 540 + (rnd() - 0.5) * 500;   // deterministic-ish spread (rnd advances per frame — acceptable drift? no: must be stable)
+    // use hash instead for stability:
+    const h = Math.sin(i * 127.1) * 43758.5453; const fx = (h - Math.floor(h)) - 0.5;
+    const h2 = Math.sin(i * 311.7) * 12543.123; const fy = (h2 - Math.floor(h2)) - 0.5;
+    p.x = 540 + fx * 560; p.y = 760 + fy * 380 - age * 260;
+    const sc = easeOutBack(age / 0.18);
+    p.el.style.opacity = clamp(1 - age / 0.9, 0, 1);
+    p.el.style.left = p.x + 'px'; p.el.style.top = p.y + 'px';
+    p.el.style.transform = `translate(-50%,-50%) scale(${0.6 + 0.4 * sc})`;
+  }
+  // hide stale pops
+  for (const p of pops) if (t - p.t0 > 0.9 || p.t0 < 0) p.el.style.opacity = 0;
+
+  // score counter
+  scoreEl.textContent = score.toLocaleString('en-US');
+  scoreEl.style.opacity = smooth(0.4, 1.0, t);
+  scoreEl.style.transform = `translateX(-50%) scale(${1 + 0.05 * Math.exp(-Math.pow(sinceTap * 6, 2))})`;
+  scoreEl.style.color = maxed ? '#7ef0c1' : '#ffd24a';
+
+  // milestone banners
+  let banner = '', bAge = 99;
+  for (const [thr, txt] of BANNERS) {
+    const bt = TAPS.find(tt => scoreAt(tt) >= thr);
+    if (bt !== undefined && bt <= t) { banner = txt; bAge = t - bt; break; }
+  }
+  if (banner && bAge < 1.1) {
+    bannerEl.textContent = banner;
+    bannerEl.style.opacity = clamp(1.2 - bAge, 0, 1);
+    bannerEl.style.transform = `translate(-50%,-50%) scale(${easeOutBack(bAge / 0.22)})`;
+    if (bAge < 0.05 && confettiAt < 0) burst(0, 2, 0);
+  } else bannerEl.style.opacity = 0;
+
+  // confetti physics
+  if (confettiAt >= 0) {
+    for (const c of confetti) {
+      if (!c.m.visible) continue;
+      c.life -= 1 / 30; c.vy -= 8 / 30;
+      c.m.position.x += c.vx / 30; c.m.position.y += c.vy / 30; c.m.position.z += c.vz / 30;
+      c.m.rotation.x += c.rx / 30; c.m.rotation.y += c.ry / 30;
+      if (c.life <= 0 || c.m.position.y < -3) c.m.visible = false;
+    }
+  }
+
+  // camera: push in as score grows, punch on MAX
+  const prog = clamp(score / 5000, 0, 1);
+  const zoom = prog * 2.2 + smooth(4.6, 5.4, t) * 0.8;
+  camT.set(0, 4.0 - zoom * 0.5, 13.5 - zoom);
+  camera.position.lerp(camT, 0.08);
+  camera.lookAt(camP);
+
+  camera.updateMatrixWorld();
+  renderer.render(scene, camera);
+
+  cap1.style.opacity = (t >= 0.5 && t < 2.8) ? 1 : 0;
+  cap2.style.opacity = (t >= 4.7) ? 1 : 0;
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>

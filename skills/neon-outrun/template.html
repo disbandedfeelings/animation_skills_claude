@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#12041f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#12041f;font-family:'Inter',sans-serif}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#scan{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px)}
+#vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(5,0,15,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cap{position:absolute;left:540px;top:1420px;transform:translate(-50%,-50%);white-space:nowrap;
+  font:800 74px/1 'Inter Tight',sans-serif;letter-spacing:.06em;color:#e8f6ff;
+  text-shadow:0 0 18px #35e0ff,0 0 46px #ff3d7f,0 4px 0 rgba(60,0,80,.5);opacity:0;text-align:center}
+#cap2{top:1360px;font-size:96px;color:#ffd6f2;text-shadow:0 0 22px #ff3d7f,0 0 60px #ff3d7f,0 5px 0 rgba(80,0,50,.5)}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="scan"></div><div id="vig"></div><div id="flash"></div>
+<div class="cap" id="cap1"></div>
+<div class="cap" id="cap2"></div>
+<script type="module">
+import * as THREE from "three";
+
+const W = 1080, H = 1920, DUR = 6.0;
+const SPEC = __SPEC__;
+
+// ------------------------------------------------------------ helpers
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+// ------------------------------------------------------------ canvas texture helpers
+function makeTex(w, h, draw) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  draw(cv.getContext('2d'), w, h);
+  const tx = new THREE.CanvasTexture(cv);
+  tx.colorSpace = THREE.SRGBColorSpace;
+  tx.anisotropy = 4;
+  return tx;
+}
+
+// ------------------------------------------------------------ renderer / scene
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x12041f);
+scene.fog = new THREE.Fog(0x12041f, 30, 120);
+const camera = new THREE.PerspectiveCamera(62, W / H, 0.1, 300);
+camera.position.set(0, 3.2, 12);
+camera.lookAt(0, 2.2, -60);
+
+// ------------------------------------------------------------ sky gradient dome
+{
+  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 512;
+  const g = cv.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, '#0d0220'); grad.addColorStop(0.45, '#2a0a4a');
+  grad.addColorStop(0.62, '#7a1650'); grad.addColorStop(0.72, '#d84f6e');
+  grad.addColorStop(0.8, '#12041f');
+  g.fillStyle = grad; g.fillRect(0, 0, 4, 512);
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(400, 160), new THREE.MeshBasicMaterial({ map: tx }));
+  sky.position.set(0, 10, -110); scene.add(sky);
+}
+
+// ------------------------------------------------------------ stars
+{
+  const N = 260, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    pos[i * 3] = (Math.random() - 0.5) * 160;
+    pos[i * 3 + 1] = 6 + Math.random() * 40;
+    pos[i * 3 + 2] = -30 - Math.random() * 80;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const stars = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xbfe9ff, size: 0.35, transparent: true, opacity: 0.9, sizeAttenuation: true }));
+  scene.add(stars);
+  stars.userData = { base: pos.slice() };
+  scene.userData.stars = stars;
+}
+
+// ------------------------------------------------------------ mountains silhouette
+{
+  const tx = makeTex(1024, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#0a0118';
+    g.beginPath(); g.moveTo(0, h);
+    let x = 0;
+    while (x < w) {
+      const pw = 40 + Math.random() * 120, ph = 40 + Math.random() * 140;
+      g.lineTo(x + pw * 0.5, h - ph); g.lineTo(x + pw, h - ph * (0.4 + Math.random() * 0.4));
+      x += pw;
+    }
+    g.lineTo(w, h); g.closePath(); g.fill();
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(180, 30), new THREE.MeshBasicMaterial({ map: tx, transparent: true }));
+  m.position.set(0, 8.5, -85); scene.add(m);
+}
+
+// ------------------------------------------------------------ striped sun
+const sunTex = makeTex(512, 512, (g, w, h) => {
+  const cx = w / 2, cy = h / 2, r = w * 0.46;
+  const grad = g.createLinearGradient(0, cy - r, 0, cy + r);
+  grad.addColorStop(0, '#ffe259'); grad.addColorStop(0.55, '#ff7a59'); grad.addColorStop(1, '#ff3d7f');
+  g.save();
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.clip();
+  g.fillStyle = grad; g.fillRect(0, 0, w, h);
+  // synthwave slats: sky-coloured bars, thicker toward bottom
+  g.fillStyle = '#12041f';
+  for (let i = 0; i < 9; i++) {
+    const y = cy + r * 0.05 + i * i * 2.2 + i * 4;
+    if (y > cy + r) break;
+    g.fillRect(0, y, w, 3 + i * 2.4);
+  }
+  g.restore();
+});
+const sun = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshBasicMaterial({ map: sunTex, transparent: true }));
+sun.position.set(0, 9.5, -88); scene.add(sun);
+const sunGlow = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), new THREE.MeshBasicMaterial({ map: sunTex, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
+sunGlow.position.set(0, 9.5, -89); scene.add(sunGlow);
+
+// ------------------------------------------------------------ neon grid ground
+const gridTex = makeTex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(255,61,127,.85)'; g.lineWidth = 3;
+  g.beginPath();
+  for (let i = 0; i <= 4; i++) { const p = i * 64; g.moveTo(p, 0); g.lineTo(p, h); g.moveTo(0, p); g.lineTo(w, p); }
+  g.stroke();
+  g.strokeStyle = 'rgba(53,224,255,.4)'; g.lineWidth = 1.5;
+  g.strokeRect(1, 1, w - 2, h - 2);
+});
+gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping;
+gridTex.repeat.set(24, 60);
+const grid = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+grid.rotation.x = -Math.PI / 2; grid.position.set(0, 0, -70); scene.add(grid);
+// horizon glow strip
+const horizon = new THREE.Mesh(new THREE.PlaneGeometry(220, 4), new THREE.MeshBasicMaterial({ color: 0xff3d7f, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
+horizon.position.set(0, 0.4, -84); scene.add(horizon);
+// edge light bars (magenta left, cyan right)
+const barL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 160), new THREE.MeshBasicMaterial({ color: 0xff3d7f }));
+barL.position.set(-11, 0.15, -50); scene.add(barL);
+const barR = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 160), new THREE.MeshBasicMaterial({ color: 0x35e0ff }));
+barR.position.set(11, 0.15, -50); scene.add(barR);
+
+// ------------------------------------------------------------ palm silhouettes
+function palmTexture() {
+  return makeTex(256, 512, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = '#05010d'; g.fillStyle = '#05010d';
+    g.lineCap = 'round';
+    // trunk: curved
+    g.lineWidth = 16;
+    g.beginPath(); g.moveTo(w * 0.5, h); g.quadraticCurveTo(w * 0.42, h * 0.55, w * 0.6, h * 0.28); g.stroke();
+    // fronds
+    const topX = w * 0.6, topY = h * 0.28;
+    for (let i = 0; i < 7; i++) {
+      const a = -Math.PI * 0.15 - (i / 6) * Math.PI * 0.85;
+      g.lineWidth = 10 - Math.abs(i - 3) * 1.2;
+      g.beginPath(); g.moveTo(topX, topY);
+      g.quadraticCurveTo(topX + Math.cos(a) * 60, topY + Math.sin(a) * 46 - 14, topX + Math.cos(a) * 110, topY + Math.sin(a) * 70 + 8);
+      g.stroke();
+    }
+    // coconuts
+    g.beginPath(); g.arc(topX - 6, topY + 8, 7, 0, Math.PI * 2); g.arc(topX + 8, topY + 10, 6, 0, Math.PI * 2); g.fill();
+  });
+}
+const palmTex = palmTexture();
+const palms = [];
+for (const [x, z, s, flip] of [[-8.5, -18, 2.6, 1], [9.5, -24, 3.4, -1], [-7, -34, 2.0, 1], [8, -40, 2.4, -1]]) {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.4), new THREE.MeshBasicMaterial({ map: palmTex, transparent: true }));
+  p.position.set(x, 0, z); p.scale.x = s * flip * 0.55; p.scale.y = s * 0.55;
+  p.userData.ph = Math.random() * 6; palms.push(p); scene.add(p);
+}
+
+// ------------------------------------------------------------ speed control
+function speedAt(t) {
+  // base cruise + two pulses + final surge
+  let v = 6;
+  v += 5 * Math.exp(-Math.pow((t - 2.1) * 2.2, 2));
+  v += 7 * Math.exp(-Math.pow((t - 4.3) * 2.0, 2));
+  v += 14 * smooth(5.35, 5.9, t);
+  return v;
+}
+
+// ------------------------------------------------------------ DOM
+const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2'), flash = document.getElementById('flash');
+cap1.textContent = SPEC.lines[0] || ''; cap2.textContent = SPEC.lines[1] || '';
+cap1.style.display = SPEC.lines[0] ? '' : 'none';
+cap2.style.display = SPEC.lines[1] ? '' : 'none';
+
+// ------------------------------------------------------------ render
+function gridOffsetAt(t) {
+  // integrate speed deterministically so seeks/snapshots match a full render
+  let o = 0, dt = 1 / 30;
+  for (let i = 0; i < t / dt; i++) o += speedAt(i * dt) * dt;
+  return o;
+}
+function renderAt(t) {
+  // grid scroll — texture offset drives the road rushing toward camera
+  gridTex.offset.y = gridOffsetAt(t) * 0.06;
+  const stretch = 1 + speedAt(t) * 0.012;
+  grid.scale.y = stretch;
+
+  // sun gentle pulse + slight rise
+  const pulse = 1 + 0.02 * Math.sin(t * 1.4);
+  sun.scale.setScalar(pulse);
+  sunGlow.material.opacity = 0.18 + 0.06 * Math.sin(t * 1.4);
+  sun.position.y = 9.5 + Math.sin(t * 0.5) * 0.3;
+
+  // stars twinkle
+  const stars = scene.userData.stars;
+  stars.material.opacity = 0.65 + 0.3 * Math.sin(t * 3);
+  stars.rotation.y = t * 0.004;
+
+  // palms sway
+  for (const p of palms) {
+    p.rotation.z = Math.sin(t * 0.9 + p.userData.ph) * 0.035;
+  }
+
+  // edge bars pulse with speed
+  const bp = 0.75 + 0.25 * Math.sin(t * speedAt(t));
+  barL.material.color.setHSL(0.92, 1, 0.5 * bp + 0.2);
+  barR.material.color.setHSL(0.52, 1, 0.55 * bp + 0.2);
+
+  // camera: subtle forward push synced to speed + handheld sway
+  const push = smooth(0, DUR, t) * 1.6;
+  camera.position.set(Math.sin(t * 0.7) * 0.3, 3.2 - push * 0.1 + Math.sin(t * 1.1) * 0.08, 12 - push * 0.4);
+  camera.lookAt(0, 2.2 + push * 0.1, -60);
+
+  // final white flash
+  flash.style.opacity = smooth(5.82, 5.98, t) * 0.95;
+
+  renderer.render(scene, camera);
+
+  cap1.style.opacity = (t >= 0.5 && t < 3.0) ? 1 : 0;
+  cap2.style.opacity = (t >= 4.4) ? 1 : 0;
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>

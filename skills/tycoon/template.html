@@ -173,12 +173,13 @@ const sparkGeo = new THREE.TetrahedronGeometry(0.14);
 const sparks = new THREE.InstancedMesh(sparkGeo, new THREE.MeshBasicMaterial({ color: 0xffd24a }), SPARK_N);
 sparks.instanceMatrix.setUsage(THREE.DynamicDrawUsage); sparks.count = 0; scene.add(sparks);
 const sparkData = [];
-let sparkAt = -1;
+let sparkFired = false;
+const SPARK_T = UPGRADE_T;
 function sparkBurst() {
   sparkData.length = 0;
   for (let i = 0; i < SPARK_N; i++) {
     const a = rnd() * Math.PI * 2;
-    sparkData.push({ x: REGISTER_TOP.x, y: REGISTER_TOP.y + 0.4, z: 0, vx: Math.cos(a) * (1 + rnd() * 4), vy: 2 + rnd() * 5, vz: Math.sin(a) * (1 + rnd() * 3), s: 0.6 + rnd(), life: 1 + rnd() });
+    sparkData.push({ x0: REGISTER_TOP.x, y0: REGISTER_TOP.y + 0.4, z0: 0, vx: Math.cos(a) * (1 + rnd() * 4), vy: 2 + rnd() * 5, vz: Math.sin(a) * (1 + rnd() * 3), s: 0.6 + rnd(), life: 1 + rnd() });
   }
   sparks.count = SPARK_N;
 }
@@ -238,23 +239,25 @@ function renderAt(t) {
     upEl.style.transform = `translate(-50%,-50%) scale(${press})`;
   } else { upEl.style.opacity = 0; }
 
-  // sparkle burst on upgrade
-  if (t >= UPGRADE_T && sparkAt < 0) { sparkBurst(); sparkAt = UPGRADE_T; }
-  if (sparkAt >= 0) {
+  // sparkle burst on upgrade — analytic ballistics from UPGRADE_T
+  if (t >= SPARK_T && !sparkFired) { sparkBurst(); sparkFired = true; }
+  if (sparkFired) {
+    const tau = t - SPARK_T;
     let alive = 0;
-    for (const p of sparkData) {
-      p.life -= 1 / 30; p.vy -= 10 / 30;
-      p.x += p.vx / 30; p.y += p.vy / 30; p.z += p.vz / 30;
-      if (p.life <= 0 || p.y < -2.1) continue;
+    for (let i = 0; i < sparkData.length; i++) {
+      const p = sparkData[i];
+      if (tau > p.life) continue;
+      const y = p.y0 + p.vy * tau - 5 * tau * tau;
+      if (y < -2.1) continue;
       alive++;
-      dummy.position.set(p.x, p.y, p.z);
-      dummy.rotation.set(t * 6 + p.x, t * 5, 0);
-      dummy.scale.setScalar(p.s * clamp(p.life, 0, 1));
-      dummy.updateMatrix(); sparks.setMatrixAt(sparkData.indexOf(p), dummy.matrix);
+      dummy.position.set(p.x0 + p.vx * tau, y, p.z0 + p.vz * tau);
+      dummy.rotation.set(t * 6 + p.x0, t * 5, 0);
+      dummy.scale.setScalar(p.s * clamp(p.life - tau, 0, 1) + 0.1);
+      dummy.updateMatrix(); sparks.setMatrixAt(i, dummy.matrix);
     }
     sparks.count = alive;
     sparks.instanceMatrix.needsUpdate = true;
-  }
+  } else sparks.count = 0;
 
   // register bounce on each arrival
   const lastArr = Math.max(0, arr - 1);

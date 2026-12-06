@@ -126,6 +126,7 @@ for (let i = 0; i < 8; i++) {
   }
   c.position.set(-15 + i * 9 + rnd() * 4, 7.5 + rnd() * 4.5, -16 - rnd() * 8);
   c.userData.sp = 0.12 + rnd() * 0.15;
+  c.userData.bx = c.position.x; c.userData.by = c.position.y;
   clouds.add(c);
 }
 
@@ -170,13 +171,15 @@ const confetti = [];
   }
 }
 let confettiAt = -1;
+const CONFETTI_T0 = 4.72;
 function burst(x, y, z) {
-  confettiAt = 0;
+  confettiAt = CONFETTI_T0;
   for (const c of confetti) {
     const a = rnd() * Math.PI * 2, sp = 2.5 + rnd() * 4.5;
     c.m.position.set(x + (rnd() - 0.5) * 0.4, y + rnd() * 0.4, z + (rnd() - 0.5) * 0.4);
     c.vx = Math.cos(a) * sp * (0.5 + rnd() * 0.8); c.vy = 3.5 + rnd() * 4; c.vz = Math.sin(a) * sp * 0.6 - 1;
     c.rx = rnd() * 8; c.ry = rnd() * 8; c.life = 1.6 + rnd() * 0.9;
+    c.sx = c.m.position.x; c.sy = c.m.position.y; c.sz = c.m.position.z;
     c.m.visible = true; c.m.scale.setScalar(0.7 + rnd() * 0.9);
   }
 }
@@ -248,24 +251,30 @@ function renderAt(t) {
   const wob = Math.exp(-Math.pow((t - 3.55) * 6, 2)) * 0.12;
   av.rotation.x = wob * Math.sin(t * 40);
 
-  // confetti physics
-  if (confettiAt >= 0) {
+  // confetti physics — analytic ballistic from spawn time, deterministic on seek
+  if (confettiAt >= 0 && t >= CONFETTI_T0) {
+    const tau = t - CONFETTI_T0;
     for (const c of confetti) {
-      if (!c.m.visible) continue;
-      c.life -= 1 / 30;
-      c.vy -= 9.5 / 30;
-      c.m.position.x += c.vx / 30; c.m.position.y += c.vy / 30; c.m.position.z += c.vz / 30;
-      c.m.rotation.x += c.rx / 30; c.m.rotation.y += c.ry / 30;
-      if (c.life <= 0 || c.m.position.y < -2) c.m.visible = false;
+      const age = tau;
+      if (age > c.life) { c.m.visible = false; continue; }
+      c.m.visible = true;
+      c.m.position.set(
+        c.sx + c.vx * age,
+        c.sy + c.vy * age - 4.75 * age * age,
+        c.sz + c.vz * age);
+      c.m.rotation.set(c.rx * age, c.ry * age, 0);
     }
+  } else if (confettiAt >= 0) {
+    for (const c of confetti) c.m.visible = false;
   }
   // confetti burst right at the final landing
   if (t >= 4.72 && confettiAt < 0) burst(x + 0.5, gy + 1.2, 0.5);
 
-  // clouds drift
+  // clouds drift (deterministic: position is a pure function of t)
   for (const c of clouds.children) {
-    c.position.x += c.userData.sp / 30;
-    if (c.position.x > 30) c.position.x = -30;
+    const span = 60;
+    c.position.x = c.userData.bx + ((t * c.userData.sp) % span) - span / 2;
+    if (c.position.x > 15) c.position.x -= span;
   }
 
   // camera: follows x with smoothing + handheld noise, slight push-in at end

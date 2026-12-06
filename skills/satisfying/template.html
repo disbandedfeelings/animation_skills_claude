@@ -115,7 +115,7 @@ function burst() {
   for (let i = 0; i < GRIT_N; i++) {
     const a = rnd() * Math.PI * 2, r = rnd();
     particles.push({
-      x: (rnd() - 0.5) * 3, y: 0.9 + rnd() * 0.6, z: (rnd() - 0.5) * 3,
+      x0: (rnd() - 0.5) * 3, y0: 0.9 + rnd() * 0.6, z0: (rnd() - 0.5) * 3,
       vx: Math.cos(a) * (1.5 + rnd() * 5) * r, vy: 2.5 + rnd() * 6, vz: Math.sin(a) * (1.5 + rnd() * 4) * r,
       rx: rnd() * 8, ry: rnd() * 8, s: 0.5 + rnd() * 1.4, life: 1.4 + rnd() * 0.8,
     });
@@ -123,10 +123,11 @@ function burst() {
   grit.count = GRIT_N;
 }
 const dummy = new THREE.Object3D();
-let burstAt = -1;
+let burstFired = false;
 
 // ------------------------------------------------------------ timeline
 const SLAM = 3.0;
+const BURST_T = SLAM;
 // press head bottom y: starts high, eases down to just above cube top, SLAM compresses
 function pressY(t) {
   if (t < 1.4) return 6.2;
@@ -187,34 +188,35 @@ function renderAt(t) {
     cube.rotation.z = 0.02 * Math.sin(t * 30) * (1 - smooth(4.0, 4.2, t));
   } else cube.rotation.z = 0;
 
-  // slam effects
-  if (t >= SLAM && burstAt < 0) { burst(); burstAt = SLAM; shake = 1; }
-  shake = Math.max(0, shake - 1 / 18);
-  if (particles.length) {
+  // slam effects — deterministic: particles are analytic ballistics from BURST_T
+  if (t >= BURST_T && !burstFired) { burst(); burstFired = true; }
+  const shake = t >= BURST_T ? clamp(1 - (t - BURST_T) / 18, 0, 1) : 0;
+  if (burstFired) {
+    const tau = t - BURST_T;
     let alive = 0;
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
-      p.life -= 1 / 30; p.vy -= 12 / 30;
-      p.x += p.vx / 30; p.y += p.vy / 30; p.z += p.vz / 30;
-      if (p.y < -0.7) { p.y = -0.7; p.vy *= -0.3; p.vx *= 0.7; p.vz *= 0.7; }
-      if (p.life <= 0) continue;
+      if (tau > p.life) continue;
+      // ballistic with a soft floor: y falls, bounces once damped, then rests
+      let y = p.y0 + p.vy * tau - 6 * tau * tau;
+      if (y < -0.7) y = -0.7 + (y + 0.7) * 0.2;
       alive++;
-      dummy.position.set(p.x, p.y, p.z);
-      dummy.rotation.set(p.rx + t * 3, p.ry + t * 2, 0);
-      dummy.scale.setScalar(p.s);
+      dummy.position.set(p.x0 + p.vx * tau, y, p.z0 + p.vz * tau);
+      dummy.rotation.set(p.rx * tau, p.ry * tau, 0);
+      dummy.scale.setScalar(p.s * clamp(1 - tau / p.life, 0, 1) + 0.2);
       dummy.updateMatrix();
       grit.setMatrixAt(i, dummy.matrix);
-      gritCol.setHex(cubeMat.color.getHex()).offsetHSL(0, 0, (rnd() - 0.5) * 0.15);
+      gritCol.setHex(cubeMat.color.getHex()).offsetHSL(0, 0, (Math.sin(i * 12.9) ) * 0.1);
       grit.setColorAt(i, gritCol);
     }
     grit.count = alive;
     grit.instanceMatrix.needsUpdate = true;
     if (grit.instanceColor) grit.instanceColor.needsUpdate = true;
-  }
+  } else grit.count = 0;
 
   // camera: slow push-in, shake on slam
   const push = smooth(0, 6, t) * 0.8;
-  const shx = (rnd() - 0.5) * 0.5 * shake, shy = (rnd() - 0.5) * 0.5 * shake;
+  const shx = (Math.sin(t * 91.7) * 0.5) * shake, shy = (Math.sin(t * 83.3 + 2) * 0.5) * shake;
   camera.position.set(camBase.x - push * 0.4 + shx, camBase.y + push * 0.3 + shy, camBase.z - push);
   camera.lookAt(tgtBase.x + shx * 0.5, tgtBase.y + shy * 0.5, tgtBase.z);
 

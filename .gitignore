@@ -36,3 +36,6 @@ map_idea.png
 # Snapshot verification output
 *.spec.snaps/
 *.snaps/
+kit/vendor/
+kit/node_modules/
+**/.work/

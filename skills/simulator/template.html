@@ -149,14 +149,15 @@ const confetti = [];
     confetti.push({ m, vx: 0, vy: 0, vz: 0, rx: 0, ry: 0, life: 0 });
   }
 }
-let confettiAt = -1;
-function burst(x, y, z) {
-  confettiAt = 0;
+let confettiAt = -1, confettiSpawnT = -9;
+function burst(x, y, z, t) {
+  confettiAt = 0; confettiSpawnT = t;
   for (const c of confetti) {
     const a = rnd() * Math.PI * 2, sp = 2 + rnd() * 4;
     c.m.position.set(x + (rnd() - 0.5) * 2, y, z + (rnd() - 0.5) * 2);
     c.vx = Math.cos(a) * sp; c.vy = 3 + rnd() * 5; c.vz = Math.sin(a) * sp * 0.7;
     c.rx = rnd() * 8; c.ry = rnd() * 8; c.life = 1.4 + rnd();
+    c.sx = c.m.position.x; c.sy = c.m.position.y; c.sz = c.m.position.z;
     c.m.visible = true;
   }
 }
@@ -233,17 +234,17 @@ function renderAt(t) {
     bannerEl.textContent = banner;
     bannerEl.style.opacity = clamp(1.2 - bAge, 0, 1);
     bannerEl.style.transform = `translate(-50%,-50%) scale(${easeOutBack(bAge / 0.22)})`;
-    if (bAge < 0.05 && confettiAt < 0) burst(0, 2, 0);
+    if (bAge < 0.05 && confettiAt < 0) burst(0, 2, 0, t);
   } else bannerEl.style.opacity = 0;
 
-  // confetti physics
+  // confetti physics — analytic ballistics; confettiAt is reused as spawn clock offset
   if (confettiAt >= 0) {
+    const tau = t - confettiSpawnT;
     for (const c of confetti) {
       if (!c.m.visible) continue;
-      c.life -= 1 / 30; c.vy -= 8 / 30;
-      c.m.position.x += c.vx / 30; c.m.position.y += c.vy / 30; c.m.position.z += c.vz / 30;
-      c.m.rotation.x += c.rx / 30; c.m.rotation.y += c.ry / 30;
-      if (c.life <= 0 || c.m.position.y < -3) c.m.visible = false;
+      if (tau > c.life || tau < 0) { if (tau > c.life) c.m.visible = false; continue; }
+      c.m.position.set(c.sx + c.vx * tau, c.sy + c.vy * tau - 4 * tau * tau, c.sz + c.vz * tau);
+      c.m.rotation.x = c.rx * tau; c.m.rotation.y = c.ry * tau;
     }
   }
 

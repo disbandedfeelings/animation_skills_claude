@@ -73,9 +73,21 @@ Game creation for Roblox, from code to published assets:
 
 ## The reel skills
 
-Each one produces a complete vertical (9:16) animated short in a distinct style — the agent writes the story, builds the scenes in code (three.js / Blender / Remotion), and renders the MP4:
+Each one produces a complete vertical (9:16) animated short in a distinct style — the agent writes the story, builds the scenes in code (three.js via `kit/`, or pure DOM for `kinetic-type`), and renders the MP4. Every template is a pure function of time `t`, so `--snap` screenshots and seeks are deterministic.
 
-`kurzgesagt` · `minecraft` · `zach-d-films` / `zach-3d-films` · `dan-koe` · `minimalistic-graphics` · `stick-figure` · `graph` · `map-route` · `breakdown` · `cartoon-3d-short` · `lowpoly-lyric-video` · `low-poly`
+**Story & character styles:**
+`kurzgesagt` · `minecraft` · `zach-d-films` / `zach-3d-films` · `dan-koe` · `minimalistic-graphics` · `stick-figure` · `cartoon-3d-short` · `lowpoly-lyric-video` · `low-poly` · `paper-cutout`
+
+**Data & motion graphics:**
+`graph` · `map-route` · `breakdown` · `kinetic-type`
+
+**Roblox-native genres:**
+`obby` (parkour runner) · `tycoon` (idle money machine) · `simulator` (tap-for-points)
+
+**Mood & aesthetic:**
+`satisfying` (ASMR press) · `neon-outrun` (synthwave drive)
+
+Each reel skill ships an `example.spec.json` — copy it, edit the `lines`/`words`, and run `python3 build.py example.spec.json`.
 
 ## Utility skills
 
@@ -121,7 +133,7 @@ Requirements are per-skill (each `SKILL.md` declares `compatibility`), but broad
 
 - **Blender suite**: Blender 5.2+ (developed on 5.3). Optional `blender-mcp` server for live sessions; headless CLI works without it. Python 3.11+.
 - **Roblox suite**: Rojo, Wally, Lune, Selene, StyLua for the code gates; Roblox Studio + Studio MCP for in-Studio work; Blender for `roblox-animation`.
-- **Reel skills**: Node.js, Remotion or three.js toolchains, ffmpeg. Some need a TTS voice (Kokoro) — see each skill's docs.
+- **Reel skills**: Node.js, ffmpeg, Python 3.9+. Run `bash kit/setup.sh` once — it installs GSAP, three.js and fonts into `kit/vendor` + `kit/node_modules`. `kinetic-type` needs no three.js. Some skills need a TTS voice (Kokoro) — see each skill's docs.
 - Run `roblox-skills-setup` first on a new machine — it detects what's installed and writes each skill's `LOCAL.md`.
 
 ## License

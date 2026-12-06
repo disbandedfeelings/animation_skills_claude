@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#bfe3ff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#bfe3ff;font-family:'Inter',sans-serif}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#cash{position:absolute;left:540px;top:210px;transform:translateX(-50%);font:700 92px/1 'Inter',sans-serif;color:#17b26a;
+  text-shadow:0 5px 0 rgba(10,60,35,.25),0 12px 34px rgba(10,60,35,.2);opacity:0;white-space:nowrap}
+#cash small{font-size:44px;color:#0e8a52}
+#upgrade{position:absolute;left:540px;top:430px;transform:translate(-50%,-50%) scale(.4);opacity:0;
+  font:700 58px/1 'Inter',sans-serif;color:#fff;background:linear-gradient(180deg,#ff7a59,#e8483f);
+  padding:26px 64px;border-radius:28px;box-shadow:0 10px 0 #a92f28,0 22px 44px rgba(120,30,20,.35);
+  border:5px solid #fff;white-space:nowrap}
+.cap{position:absolute;left:540px;top:1420px;transform:translate(-50%,-50%);white-space:nowrap;font:700 62px/1.1 'Inter',sans-serif;color:#fff;
+  text-shadow:0 4px 0 rgba(30,40,70,.35),0 10px 30px rgba(30,40,70,.25);letter-spacing:-.01em;opacity:0;text-align:center}
+#cap2{font-size:92px;top:1360px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="cash">$0</div>
+<div id="upgrade">x2 UPGRADE!</div>
+<div class="cap" id="cap1"></div>
+<div class="cap" id="cap2"></div>
+<script type="module">
+import * as THREE from "three";
+
+const W = 1080, H = 1920, DUR = 6.0;
+const SPEC = __SPEC__;
+
+// ------------------------------------------------------------ helpers
+let seed = 23;
+const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const easeOutBack = (x) => { x = clamp(x, 0, 1); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const easeIO = (x) => { x = clamp(x, 0, 1); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+
+// ------------------------------------------------------------ renderer / scene
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe3ff);
+scene.fog = new THREE.Fog(0xbfe3ff, 40, 110);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
+
+scene.add(new THREE.HemisphereLight(0xeaf6ff, 0x8fa8b8, 1.3));
+const sun = new THREE.DirectionalLight(0xfff4e0, 1.7);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 80 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+sun.position.set(10, 24, 14); scene.add(sun, sun.target);
+
+// ------------------------------------------------------------ floor: checker canvas texture
+function checkerTexture() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const g = cv.getContext('2d');
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    g.fillStyle = (x + y) % 2 ? '#dfe7ee' : '#c3d2e0';
+    g.fillRect(x * 32, y * 32, 32, 32);
+  }
+  const tx = new THREE.CanvasTexture(cv);
+  tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(10, 10);
+  tx.colorSpace = THREE.SRGBColorSpace;
+  return tx;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.MeshLambertMaterial({ map: checkerTexture() }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -2.2; floor.receiveShadow = true; scene.add(floor);
+
+const M = {
+  machine: new THREE.MeshLambertMaterial({ color: 0xe8483f }),
+  machineD: new THREE.MeshLambertMaterial({ color: 0xb92f28 }),
+  metal: new THREE.MeshLambertMaterial({ color: 0x9aa7b5 }),
+  metalD: new THREE.MeshLambertMaterial({ color: 0x6d7885 }),
+  register: new THREE.MeshLambertMaterial({ color: 0x17b26a }),
+  screen: new THREE.MeshLambertMaterial({ color: 0x0d3b26, emissive: 0x0a2a1a }),
+  belt: new THREE.MeshLambertMaterial({ color: 0x3a4149 }),
+  bill: new THREE.MeshLambertMaterial({ color: 0x35c07a }),
+  billGold: new THREE.MeshLambertMaterial({ color: 0xffd24a }),
+};
+const box = (w, h, d, m) => { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = x.receiveShadow = true; return x; };
+
+// ------------------------------------------------------------ machine (left)
+const machine = new THREE.Group(); machine.position.set(-5.6, 0, 0); scene.add(machine);
+{
+  const body = box(3.4, 3.0, 2.6, M.machine); body.position.y = -0.7; machine.add(body);
+  const top = box(3.8, 0.5, 3.0, M.machineD); top.position.y = 0.85; machine.add(top);
+  const hopper = box(1.8, 1.0, 1.6, M.metal); hopper.position.set(-0.6, 1.5, 0); machine.add(hopper);
+  const mouth = box(0.7, 0.5, 0.7, M.screen); mouth.position.set(1.3, -0.2, 0); machine.add(mouth);
+  const eye = box(0.5, 0.5, 0.2, M.screen); eye.position.set(0, 0.3, 1.32); machine.add(eye);
+  machine.userData.mouth = mouth; machine.userData.eye = eye;
+}
+const MACHINE_MOUTH = new THREE.Vector3(-5.6 + 1.3 + 0.35, -0.7 - 0.2 + 0.25, 0); // world pos of spout
+
+// ------------------------------------------------------------ conveyor belt (machine -> register)
+{
+  const belt = box(9.4, 0.18, 1.4, M.belt); belt.position.set(-0.6, -1.95, 0); belt.receiveShadow = true; scene.add(belt);
+  // rollers
+  for (let i = 0; i < 12; i++) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.5, 10), M.metalD);
+    r.rotation.x = Math.PI / 2; r.position.set(-5.0 + i * 0.8, -2.06, 0); scene.add(r);
+  }
+  // legs
+  for (const x of [-4.4, 3.2]) {
+    const leg = box(0.3, 1.8, 1.0, M.metalD); leg.position.set(x, -3.0, 0); scene.add(leg);
+  }
+}
+
+// ------------------------------------------------------------ register (right)
+const register = new THREE.Group(); register.position.set(5.4, 0, 0); scene.add(register);
+{
+  const body = box(2.6, 2.4, 2.0, M.register); body.position.y = -1.0; register.add(body);
+  const top = box(2.2, 0.5, 1.6, M.metal); top.position.y = 0.35; register.add(top);
+  const slot = box(1.6, 0.25, 0.3, M.screen); slot.position.set(0, 0.15, 0.85); register.add(slot);
+  const pole = box(0.18, 1.6, 0.18, M.metalD); pole.position.set(-0.9, 0.8, -0.6); register.add(pole);
+  const sign = box(1.4, 0.7, 0.15, M.billGold); sign.position.set(-0.9, 1.8, -0.6); sign.rotation.y = 0.3; register.add(sign);
+  register.userData.slotY = 0.55;
+}
+const REGISTER_TOP = new THREE.Vector3(5.4, 0.62, 0);
+
+// ------------------------------------------------------------ bills
+const BILL_N = 40;
+const billGeo = new THREE.BoxGeometry(0.55, 0.06, 0.32);
+const bills = [];
+for (let i = 0; i < BILL_N; i++) {
+  const m = new THREE.Mesh(billGeo, M.bill.clone());
+  m.visible = false; m.castShadow = true; scene.add(m);
+  bills.push({ m, t0: -1, dur: 0.62, seed: rnd() });
+}
+// deterministic spawn schedule: every 0.5 s before upgrade, every 0.24 s after
+const SPAWN_START = 0.8, UPGRADE_T = 3.2;
+function spawnTimes() {
+  const ts = [];
+  for (let t = SPAWN_START; t < 5.7; t += 0.5) ts.push({ t0: t, gold: false });
+  for (let t = UPGRADE_T + 0.15; t < 5.7; t += 0.24) ts.push({ t0: t, gold: true });
+  ts.sort((a, b) => a.t0 - b.t0);
+  return ts;
+}
+const SPAWNS = spawnTimes();
+const FLIGHT = 0.62;
+function billState(i, t) {
+  // returns {visible, x,y,z, rot, scale} for bill i or null
+  const s = SPAWNS[i];
+  if (!s) return null;
+  const lt = t - s.t0;
+  if (lt < 0 || lt > FLIGHT + 0.25) return null;
+  const u = clamp(lt / FLIGHT, 0, 1);
+  const e = easeIO(u);
+  // start at machine mouth, arc up then down into register slot
+  const sx = MACHINE_MOUTH.x, sy = MACHINE_MOUTH.y, sz = 0;
+  const ex = REGISTER_TOP.x - 0.4, ey = REGISTER_TOP.y, ez = 0;
+  const x = lerp(sx, ex, e);
+  const y = lerp(sy, ey, e) + Math.sin(u * Math.PI) * (1.1 + s.seed * 0.5);
+  const vis = lt < FLIGHT ? 1 : 1 - (lt - FLIGHT) / 0.25;
+  return { x, y, z: sz + Math.sin(u * Math.PI) * 0.4, u, vis, gold: s.gold };
+}
+function arrivalsBy(t) {
+  let n = 0;
+  for (const s of SPAWNS) if (t - s.t0 >= FLIGHT) n++;
+  return n;
+}
+
+// ------------------------------------------------------------ upgrade sparkle burst
+const SPARK_N = 70;
+const sparkGeo = new THREE.TetrahedronGeometry(0.14);
+const sparks = new THREE.InstancedMesh(sparkGeo, new THREE.MeshBasicMaterial({ color: 0xffd24a }), SPARK_N);
+sparks.instanceMatrix.setUsage(THREE.DynamicDrawUsage); sparks.count = 0; scene.add(sparks);
+const sparkData = [];
+let sparkAt = -1;
+function sparkBurst() {
+  sparkData.length = 0;
+  for (let i = 0; i < SPARK_N; i++) {
+    const a = rnd() * Math.PI * 2;
+    sparkData.push({ x: REGISTER_TOP.x, y: REGISTER_TOP.y + 0.4, z: 0, vx: Math.cos(a) * (1 + rnd() * 4), vy: 2 + rnd() * 5, vz: Math.sin(a) * (1 + rnd() * 3), s: 0.6 + rnd(), life: 1 + rnd() });
+  }
+  sparks.count = SPARK_N;
+}
+const dummy = new THREE.Object3D();
+
+// ------------------------------------------------------------ DOM
+const cashEl = document.getElementById('cash');
+const upEl = document.getElementById('upgrade');
+const cap1 = document.getElementById('cap1'), cap2 = document.getElementById('cap2');
+cap1.textContent = SPEC.lines[0] || ''; cap2.textContent = SPEC.lines[1] || '';
+cap1.style.display = SPEC.lines[0] ? '' : 'none';
+cap2.style.display = SPEC.lines[1] ? '' : 'none';
+const fmt = (n) => '$' + Math.floor(n).toLocaleString('en-US');
+
+// ------------------------------------------------------------ camera
+const camP = new THREE.Vector3(), camT = new THREE.Vector3();
+
+function renderAt(t) {
+  const upgraded = t >= UPGRADE_T;
+  const upPop = easeOutBack((t - (UPGRADE_T - 0.25)) / 0.35);
+
+  // machine idle bob + mouth glow when spitting
+  const chew = 1 + 0.03 * Math.sin(t * 9) * smooth(0.6, 1.0, t);
+  machine.scale.set(chew, 2 - chew + 1, chew);
+  const spitting = SPAWNS.some(s => t - s.t0 >= 0 && t - s.t0 < 0.15);
+  machine.userData.mouth.material = spitting ? M.billGold : M.screen;
+
+  // bills
+  let shown = 0;
+  for (let i = 0; i < bills.length; i++) {
+    const st = billState(i, t);
+    const b = bills[i];
+    if (!st) { b.m.visible = false; continue; }
+    b.m.visible = true; shown++;
+    b.m.position.set(st.x, st.y, st.z);
+    b.m.rotation.set(0.2 + st.u * 4, st.u * 5, Math.sin(st.u * Math.PI) * 0.4);
+    const sc = st.vis * (0.6 + 0.4 * Math.sin(Math.min(st.u * 3, 1) * Math.PI * 0.5));
+    b.m.scale.setScalar(Math.max(0.01, sc));
+    b.m.material = st.gold ? M.billGold : M.bill;
+  }
+
+  // counter: each arrival is worth 25, x10 after upgrade; spins while bills are in flight
+  const arr = arrivalsBy(t);
+  const rate = upgraded ? 10 : 1;
+  const base = arr * 25 * rate;
+  // rolling flourish: fractional part spins fast right after each arrival
+  const spin = upgraded ? 3.2 : 1.4;
+  const shown_val = base + Math.sin(t * spin * Math.PI * 2) * 2.5 * smooth(0.5, 1.0, t);
+  cashEl.textContent = fmt(Math.max(0, shown_val));
+  cashEl.style.opacity = smooth(0.5, 1.2, t);
+  cashEl.style.transform = `translateX(-50%) scale(${1 + 0.06 * Math.sin(t * 3) * (upgraded ? 2 : 1)})`;
+
+  // upgrade button
+  if (t >= UPGRADE_T - 0.25 && t < UPGRADE_T + 1.6) {
+    upEl.style.opacity = 1;
+    const press = t >= UPGRADE_T ? Math.max(0.85, 1 - 0.15 * Math.exp(-(t - UPGRADE_T) * 8)) : upPop;
+    upEl.style.transform = `translate(-50%,-50%) scale(${press})`;
+  } else { upEl.style.opacity = 0; }
+
+  // sparkle burst on upgrade
+  if (t >= UPGRADE_T && sparkAt < 0) { sparkBurst(); sparkAt = UPGRADE_T; }
+  if (sparkAt >= 0) {
+    let alive = 0;
+    for (const p of sparkData) {
+      p.life -= 1 / 30; p.vy -= 10 / 30;
+      p.x += p.vx / 30; p.y += p.vy / 30; p.z += p.vz / 30;
+      if (p.life <= 0 || p.y < -2.1) continue;
+      alive++;
+      dummy.position.set(p.x, p.y, p.z);
+      dummy.rotation.set(t * 6 + p.x, t * 5, 0);
+      dummy.scale.setScalar(p.s * clamp(p.life, 0, 1));
+      dummy.updateMatrix(); sparks.setMatrixAt(sparkData.indexOf(p), dummy.matrix);
+    }
+    sparks.count = alive;
+    sparks.instanceMatrix.needsUpdate = true;
+  }
+
+  // register bounce on each arrival
+  const lastArr = Math.max(0, arr - 1);
+  const sinceArr = t - (SPAWNS[lastArr] ? SPAWNS[lastArr].t0 + FLIGHT : -9);
+  const bounce = Math.exp(-Math.pow(sinceArr * 7, 2)) * 0.12;
+  register.scale.set(1 + bounce, 1 - bounce * 0.6, 1 + bounce);
+  register.position.y = bounce * 0.4;
+
+  // camera: gentle drift, punch-in on upgrade
+  const zoom = smooth(UPGRADE_T - 0.2, UPGRADE_T + 0.5, t) * 0.9;
+  camP.set(0, 0.4, 0);
+  camT.set(-0.4 - zoom * 0.4, 2.6 + zoom * 0.5, 12.5 - zoom);
+  camera.position.lerp(camT, 0.1);
+  camera.lookAt(camP);
+
+  sun.position.set(10, 24, 14); sun.target.position.set(0, 0, 0);
+
+  camera.updateMatrixWorld();
+  renderer.render(scene, camera);
+
+  cap1.style.opacity = (t >= 0.5 && t < 3.0) ? 1 : 0;
+  cap2.style.opacity = (t >= 4.6) ? 1 : 0;
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>

@@ -32,3 +32,7 @@ reels/
 ideas/
 map_idea.png
 .devin/
+
+# Snapshot verification output
+*.spec.snaps/
+*.snaps/
